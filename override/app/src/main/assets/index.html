@@ -173,7 +173,7 @@ async function backend(p,b){
  if(path==='/api/home')return{qos:await rd('smart_network','qos'),nat:await rd('nat','setting'),dmz:await rd('nat','dmz'),upnp:await rd('upnp','enable'),presets:presets()};
  if(path==='/api/toggle'){const v=b.on?'on':'off';
   if(b.what==='qos'){const d=await rd('smart_network','qos');d.enable=v;await wr('smart_network','qos',d);}
-  else if(b.what==='boost'){const d=await rd('nat','setting');d.boost_enable=v;await wr('nat','setting',d);}
+  else if(b.what==='boost'){const d=await rd('nat','setting');const r=await R(U('nat','setting'),{operation:'write',enable:d.enable||'on',boost_enable:v});return {boost:r&&r.boost_enable};}
   else if(b.what==='dmz'){const d=await rd('nat','dmz');d.enable=v;if(b.ip)d.ipaddr=b.ip;await wr('nat','dmz',d);}
   else if(b.what==='upnp'){const d=await rd('upnp','enable');d.enable=v;await wr('upnp','enable',d);}
   return true;}
@@ -218,7 +218,7 @@ function renderPresets(){const q=H.qos||{};presetChips($('home-presets'),H.prese
 async function home(){try{H=await api('/api/home');render();}catch(e){toast('Errore: '+e.message);}}
 async function tog(w,el){const on=el.checked;let ip;if(w==='dmz'&&on&&!(H.dmz&&H.dmz.ipaddr)){ip=prompt('IP del dispositivo per la DMZ (es. 192.168.0.182)');if(!ip){el.checked=false;return;}}
  if(w==='boost'&&!confirm('Cambiare il NAT Boost può far riavviare il router (circa 3 minuti). Continuare?')){el.checked=!on;return;}
- try{await api('/api/toggle',{what:w,on,ip});toast('Fatto ✔');await home();}catch(e){el.checked=!on;toast('Errore: '+e.message);}}
+ try{const r=await api('/api/toggle',{what:w,on,ip});if(w==='boost'&&r&&r.boost!==undefined&&r.boost!==(on?'on':'off'))toast('Il router ha rifiutato: NAT Boost resta '+(r.boost==='on'?'acceso':'spento'));else toast(w==='boost'?'Accettato. Se il Wi-Fi sparisce, il router si sta riavviando (3 min)':'Fatto ✔');await home();}catch(e){el.checked=!on;toast('Errore: '+e.message);}}
 async function applyPreset(p){try{await api('/api/qos/apply',{down:p.down,up:p.up});toast(`Profilo "${p.name}" attivo ✔`);await home();}catch(e){toast('Errore: '+e.message);}}
 async function applyQos(){const d=+$('q-down').value,u=+$('q-up').value;if(!d||!u)return toast('Inserisci download e upload');try{await api('/api/qos/apply',{down:d,up:u});toast('QoS applicato ✔');await home();}catch(e){toast('Errore: '+e.message);}}
 async function savePreset(){const d=+$('q-down').value,u=+$('q-up').value,n=$('p-name').value.trim();if(!n)return toast('Scrivi un nome per il profilo');if(!d||!u)return toast('Inserisci download e upload');try{H.presets=await api('/api/presets/save',{name:n,down:d,up:u});$('p-name').value='';renderPresets();toast('Profilo salvato ✔');}catch(e){toast('Errore: '+e.message);}}
