@@ -5,7 +5,13 @@ import android.app.Activity;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.app.AlertDialog;
+import android.text.InputType;
+import android.widget.EditText;
 import android.webkit.JavascriptInterface;
+import android.webkit.JsPromptResult;
+import android.webkit.JsResult;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -41,6 +47,35 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
         web.setWebViewClient(new WebViewClient());
+        // senza questo, confirm() e prompt() nella WebView restituiscono sempre "annulla"
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onJsAlert(WebView v, String url, String msg, JsResult r) {
+                new AlertDialog.Builder(MainActivity.this).setMessage(msg)
+                        .setPositiveButton("OK", (d, w) -> r.confirm())
+                        .setOnCancelListener(d -> r.confirm()).show();
+                return true;
+            }
+            @Override
+            public boolean onJsConfirm(WebView v, String url, String msg, JsResult r) {
+                new AlertDialog.Builder(MainActivity.this).setMessage(msg)
+                        .setPositiveButton("Sì", (d, w) -> r.confirm())
+                        .setNegativeButton("No", (d, w) -> r.cancel())
+                        .setOnCancelListener(d -> r.cancel()).show();
+                return true;
+            }
+            @Override
+            public boolean onJsPrompt(WebView v, String url, String msg, String def, JsPromptResult r) {
+                final EditText in = new EditText(MainActivity.this);
+                in.setInputType(InputType.TYPE_CLASS_TEXT);
+                if (def != null) in.setText(def);
+                new AlertDialog.Builder(MainActivity.this).setMessage(msg).setView(in)
+                        .setPositiveButton("OK", (d, w) -> r.confirm(in.getText().toString()))
+                        .setNegativeButton("Annulla", (d, w) -> r.cancel())
+                        .setOnCancelListener(d -> r.cancel()).show();
+                return true;
+            }
+        });
         web.addJavascriptInterface(new Bridge(), "Android");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
