@@ -69,9 +69,16 @@ public class RouterClient {
 
     // ---------------- login ----------------
     public void login() throws Exception {
+        // router appena ripristinato: la password scritta nell'app diventa la nuova password
+        if (isFactoryDefault()) {
+            if (!host.startsWith("https")) throw new Exception("router di fabbrica: serve https");
+            requestKeys();
+            loginPlain("initial_login");
+            return;
+        }
         requestKeys();
         if (preferred.equals("plain") || host.startsWith("https")) {
-            loginPlain();
+            loginPlain("login");
             return;
         }
         String first = !preferred.isEmpty() ? preferred : (nn.length() == 128 ? "ax72" : "std");
@@ -95,12 +102,21 @@ public class RouterClient {
     }
 
     /** In https il pannello non cifra i dati: solo la password viaggia cifrata con RSA. */
-    private void loginPlain() throws Exception {
+    public boolean isFactoryDefault() {
+        try {
+            Resp r = post(host + "/cgi-bin/luci/;stok=/login?form=check_factory_default", "operation=read", null);
+            return r.body != null && r.body.replace(" ", "").contains("\"is_default\":true");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void loginPlain(String form) throws Exception {
         scheme = "plain";
         logged = false;
         String crypted = rsaPkcs1Hex(password.getBytes(StandardCharsets.UTF_8), pwdNN, pwdEE);
-        String form = "password=" + crypted + "&operation=login&confirm=true";
-        Resp res = post(host + "/cgi-bin/luci/;stok=/login?form=login", form, null);
+        String data = "password=" + crypted + "&operation=login&confirm=true";
+        Resp res = post(host + "/cgi-bin/luci/;stok=/login?form=" + form, data, null);
         lastLoginBody = res.body;
         if (res.body.contains("login failed") || res.body.contains("-40401")) throw new WrongPassword();
         Matcher m = Pattern.compile("\"stok\"\\s*:\\s*\"([^\"]+)\"").matcher(res.body);
