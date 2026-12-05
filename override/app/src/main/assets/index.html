@@ -57,7 +57,7 @@ nav button.on{color:var(--acc)}nav svg{width:24px;height:24px}
 </style></head><body>
 <header><h1>TPX <span>Router</span></h1><div id="st"><i id="dot"></i><span id="stt">...</span></div></header>
 <main>
-<section id="t-setup" class="tab"><div class="card"><h3>Benvenuto</h3><p class="sub">Inserisci la password del router una sola volta. Resta salvata solo su questo telefono. Devi essere collegato al Wi-Fi di casa.</p>
+<section id="t-setup" class="tab"><div class="card"><h3>Benvenuto</h3><p class="sub">Inserisci la password del router una sola volta. Resta salvata solo su questo telefono. Devi essere collegato al Wi-Fi di casa. Se il router è appena stato ripristinato, la password che scrivi diventa la nuova password del router.</p>
 <input id="pw" class="f" type="password" style="width:100%" placeholder="Password del router"><button class="btn w" onclick="setup()">Collega</button></div></section>
 
 <section id="t-home" class="tab">
@@ -69,7 +69,7 @@ nav button.on{color:var(--acc)}nav svg{width:24px;height:24px}
 <button class="btn g w" onclick="home()">Aggiorna</button></div>
 <div class="card"><h3>Interruttori rapidi</h3>
 <div class="row"><div class="l"><div class="t">QoS</div><div class="d" id="d-qos">Controllo della banda</div></div><label class="sw"><input type="checkbox" id="s-qos" onchange="tog('qos',this)"><i></i></label></div>
-<div class="row"><div class="l"><div class="t">NAT Boost</div><div class="d" id="d-boost">Accelerazione hardware</div></div><label class="sw"><input type="checkbox" id="s-boost" onchange="tog('boost',this)"><i></i></label></div>
+<div class="row"><div class="l"><div class="t">NAT Boost</div><div class="d" id="d-boost">Accelerazione hardware</div></div><label class="sw" style="pointer-events:none;opacity:.85"><input type="checkbox" id="s-boost" disabled><i></i></label></div>
 <div class="row"><div class="l"><div class="t">DMZ</div><div class="d" id="d-dmz">Tutte le porte verso un dispositivo</div></div><label class="sw"><input type="checkbox" id="s-dmz" onchange="tog('dmz',this)"><i></i></label></div>
 <div class="row"><div class="l"><div class="t">UPnP</div><div class="d">Apertura automatica delle porte</div></div><label class="sw"><input type="checkbox" id="s-upnp" onchange="tog('upnp',this)"><i></i></label></div>
 <div class="help w">Con il QoS acceso il NAT Boost resta "acceso" nelle impostazioni ma va in pausa: il router non accelera finché il QoS è attivo. Spegni il QoS e torna a lavorare da solo. I limiti di velocità per dispositivo, che lo bloccavano, sono stati tolti dall'app.</div>
@@ -117,9 +117,15 @@ nav button.on{color:var(--acc)}nav svg{width:24px;height:24px}
 <input id="rp" class="f" style="width:100%" value="admin/smart_network?form=game_accelerator">
 <textarea id="rj" class="f" style="margin-top:8px">{"operation":"loadDevice"}</textarea>
 <button class="btn w" onclick="raw()">Invia</button><pre id="ro" style="white-space:pre-wrap;font-size:12px;max-height:300px;overflow:auto"></pre></div>
+<div class="card"><h3>La mia configurazione</h3>
+<p class="sub">Le tue impostazioni salvate nell'app: MAC personalizzato, IP fisso PS5, DMZ, UPnP e regole di port forwarding. Dopo un ripristino di fabbrica premi "Applica" e l'app rimette tutto, controllando il NAT Boost a ogni passo. Il NAT Boost non viene mai toccato.</p>
+<div id="cfg-sum" class="help"></div>
+<button class="btn w" onclick="cfgApply()">Applica la mia configurazione</button>
+<button class="btn g w" onclick="cfgCapture()">Salva configurazione attuale del router</button>
+<pre id="cfg-log" style="white-space:pre-wrap;font-size:12px;max-height:300px;overflow:auto"></pre></div>
 <div class="card"><h3>Sicurezza</h3>
-<button class="btn r w" onclick="restore()">Ripristina valori originali</button>
-<p class="sub" style="margin-top:8px">Rimette tutte le impostazioni come erano la prima volta che l'app le ha lette.</p>
+<button class="btn r w" onclick="factoryReset()">Ripristino di fabbrica del router</button>
+<p class="sub" style="margin-top:8px">Cancella tutte le impostazioni del router, come il tasto reset. Il Wi-Fi torna con nome e password dell'etichetta. Poi ricollega il telefono, apri l'app, scrivi la password che vuoi (diventa quella nuova) e premi "Applica la mia configurazione".</p>
 <input id="pw2" class="f" type="password" style="width:100%;margin-top:8px" placeholder="Nuova password router"><button class="btn g w" onclick="setup(1)">Aggiorna password</button></div>
 </section>
 
@@ -173,7 +179,7 @@ async function backend(p,b){
  if(path==='/api/home')return{qos:await rd('smart_network','qos'),nat:await rd('nat','setting'),dmz:await rd('nat','dmz'),upnp:await rd('upnp','enable'),presets:presets()};
  if(path==='/api/toggle'){const v=b.on?'on':'off';
   if(b.what==='qos'){const d=await rd('smart_network','qos');d.enable=v;await wr('smart_network','qos',d);}
-  else if(b.what==='boost'){const d=await rd('nat','setting');const r=await R(U('nat','setting'),{operation:'write',enable:d.enable||'on',boost_enable:v});return {boost:r&&r.boost_enable};}
+  else if(b.what==='boost'){throw new Error('Il NAT Boost non si modifica dall\'app');}
   else if(b.what==='dmz'){const d=await rd('nat','dmz');d.enable=v;if(b.ip)d.ipaddr=b.ip;await wr('nat','dmz',d);}
   else if(b.what==='upnp'){const d=await rd('upnp','enable');d.enable=v;await wr('upnp','enable',d);}
   return true;}
@@ -185,19 +191,19 @@ async function backend(p,b){
  if(path==='/api/write')return wr(b.m,b.f,b.data);
  if(path==='/api/devices')return R(U('smart_network','game_accelerator'),{operation:'loadDevice'});
  if(path==='/api/prio'){const it=b.item;const nw=Object.assign({},it,{enablePriority:!!b.enable,time_mode:'period',timePeriod:String(b.period||'-1')});return R(U('smart_network','device_priority'),{operation:'update',key:it.key,new:JSON.stringify(nw),old:JSON.stringify(it)});}
- if(path==='/api/restore'){const bk=LS.get('backup',{});for(const k of Object.keys(bk)){const [m,f]=k.split('/');await wr(m,f,bk[k]);}return true;}
+ if(path==='/api/factory')return R(U('firmware','config'),{operation:'factory',all:false});
  if(path==='/api/pf')return R(U('nat','vs'),{operation:'load'});
  if(path==='/api/pf/set'){const it=b.item;const nw=Object.assign({},it,{enable:b.on?'on':'off'});return R(U('nat','vs'),{operation:'update',key:it.key,new:JSON.stringify(nw),old:JSON.stringify(it)});}
  if(path==='/api/pf/add')return R(U('nat','vs'),{operation:'insert',new:JSON.stringify(b.rule),index:0});
  if(path==='/api/pf/del')return R(U('nat','vs'),{operation:'remove',key:b.item.key,index:b.idx});
  if(path==='/api/reboot')return R(U('system','reboot'),{operation:'reboot'});
- if(path==='/api/raw'){if(/client_speed_limit|speed_limit/i.test(String(b.path)))throw new Error('Bloccato: i limiti per dispositivo bloccano il NAT Boost');}
+ if(path==='/api/raw'){if(/client_speed_limit|speed_limit/i.test(String(b.path)))throw new Error('Bloccato: i limiti per dispositivo bloccano il NAT Boost');if(/nat\?form=setting/i.test(String(b.path))&&(b.params||{}).operation==='write')throw new Error('Bloccato: spegnere il NAT Boost lo blocca fino al ripristino di fabbrica');}
  if(path==='/api/raw')return R(String(b.path).replace(/^\/+/,''),b.params||{});
  throw new Error('Comando sconosciuto');}
 async function api(p,b){busy(true);try{const d=await backend(p,b);stat(true,'Collegato');return d;}catch(e){stat(false,'Errore');throw e;}finally{busy(false);}}
 
 function show(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
- if(t==='qos')loadQosAdv();if(t==='dev'&&!$('dev').innerHTML)loadDev();if(t==='adv'&&!$('adv').innerHTML){buildAdv();pfLoad();}if(t==='wifi')wLoad();window.scrollTo(0,0);}
+ if(t==='qos')loadQosAdv();if(t==='dev'&&!$('dev').innerHTML)loadDev();if(t==='adv'){cfgSum();if(!$('adv').innerHTML){buildAdv();pfLoad();}}if(t==='wifi')wLoad();window.scrollTo(0,0);}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
 
 const OO=v=>v==='on';
@@ -205,7 +211,7 @@ function setK(id,on,txt){const e=$(id);e.textContent=txt;e.className='v '+(on?'o
 function presetChips(box,list,cur,del){box.innerHTML='';list.forEach(p=>{const act=cur&&cur.enable==='on'&&+cur.down_band===+p.down&&+cur.up_band===+p.up;const c=document.createElement('div');c.className='chip'+(act?' act':'');c.innerHTML=`<div onclick=""><b>${esc(p.name)}</b><br><small>${p.down} / ${p.up} Mbps</small></div>`+(del?'<button title="Elimina">✕</button>':'');c.firstChild.onclick=()=>applyPreset(p);if(del)c.querySelector('button').onclick=e=>{e.stopPropagation();delPreset(p.name)};box.appendChild(c);});if(!list.length)box.innerHTML='<p class="sub">Nessun profilo salvato.</p>';}
 function render(){const q=H.qos||{},n=H.nat||{},d=H.dmz||{},u=H.upnp||{};
  setK('k-qos',OO(q.enable),OO(q.enable)?`${q.down_band}/${q.up_band}`:'Spento');
- setK('k-boost',OO(n.boost_enable)&&!OO(q.enable),OO(n.boost_enable)?(OO(q.enable)?'In pausa':'Attivo'):'Spento');{const pz=OO(n.boost_enable)&&OO(q.enable);$('s-boost').parentNode.classList.toggle('pz',pz);if(pz)$('k-boost').className='v warn-t';}$('d-boost').textContent=OO(n.boost_enable)?(OO(q.enable)?'Acceso ma in pausa: il QoS è attivo':'Accelerazione hardware attiva'):'Accelerazione hardware spenta';
+ setK('k-boost',OO(n.boost_enable)&&!OO(q.enable),OO(n.boost_enable)?(OO(q.enable)?'In pausa':'Attivo'):'Spento');{const pz=OO(n.boost_enable)&&OO(q.enable);$('s-boost').parentNode.classList.toggle('pz',pz);if(pz)$('k-boost').className='v warn-t';}if(!OO(n.boost_enable)){$('d-boost').textContent='Spento e bloccato dal router: serve il ripristino di fabbrica';}else $('d-boost').textContent=OO(n.boost_enable)?(OO(q.enable)?'Acceso ma in pausa: il QoS è attivo':'Accelerazione hardware attiva'):'Accelerazione hardware spenta';
  setK('k-dmz',OO(d.enable),OO(d.enable)?(d.ipaddr||'Acceso'):'Spento');
  setK('k-upnp',OO(u.enable),OO(u.enable)?'Acceso':'Spento');
  $('s-qos').checked=$('s-qos2').checked=OO(q.enable);$('s-boost').checked=OO(n.boost_enable);$('s-dmz').checked=OO(d.enable);$('s-upnp').checked=OO(u.enable);
@@ -270,7 +276,27 @@ async function wSc(el){const on=el.checked;if(!confirm((on?'Attivare':'Disattiva
  try{await api('/api/write',{m:'wireless',f:'smart_connect',data:{smart_enable:on?'on':'off'}});toast('Fatto ✔');wLoad();}catch(e){el.checked=!on;toast('Errore: '+e.message);}}
 async function reboot(){if(!confirm('Riavviare il router? Internet e Wi-Fi spariscono per circa 3 minuti.'))return;try{await api('/api/reboot',{});toast('Riavvio in corso...');}catch(e){toast('Riavvio inviato');}}
 async function raw(){try{$('ro').textContent=JSON.stringify(await api('/api/raw',{path:$('rp').value,params:JSON.parse($('rj').value||'{}')}),null,1);}catch(e){$('ro').textContent='Errore: '+e.message;}}
-async function restore(){if(!confirm('Ripristinare tutte le impostazioni originali?'))return;try{await api('/api/restore',{});toast('Valori originali ripristinati ✔');home();}catch(e){toast('Errore: '+e.message);}}
+async function factoryReset(){if(!confirm('Ripristino di fabbrica: il router cancella TUTTE le impostazioni e si riavvia (3-4 minuti). Il Wi-Fi tornerà con nome e password dell\'etichetta. Continuare?'))return;if(!confirm('Sei sicuro? Non si può annullare.'))return;
+ try{await api('/api/factory',{});}catch(e){}stat(false,'Ripristino in corso');toast('Ripristino avviato. Tra 3-4 minuti collegati al Wi-Fi dell\'etichetta e riapri l\'app.');}
+// --- La mia configurazione
+const CFG_DEF={mac:'60-D8-A4-24-E9-29',res:[{hostname:'PS5',ip:'192.168.0.182',mac:'5C-84-3C-43-27-D0'}],dmz:'192.168.0.182',upnp:true,
+ vs:[['UDP','3478-3480','3478-3480'],['TCP','3478-3480','3478-3480'],['TCP','8080','8080'],['UDP','3658','3658'],['UDP','30000-30099','30000-30099'],['UDP','9305-9308','9308'],['TCP','1935','1935'],['UDP','27000-27050','27000-27050'],['UDP','8800-8899','8800-8899'],['UDP','5730-5739','5730-5739'],['UDP','3074','3074']].map((r,i)=>({name:'PS5_'+(i+1),protocol:r[0],external_port:r[1],internal_port:r[2],ipaddr:'192.168.0.182',enable:'off'}))};
+function cfg(){return LS.get('mycfg',null)||CFG_DEF;}
+function cfgSum(){const c=cfg();$('cfg-sum').innerHTML=`MAC: <b>${esc(c.mac||'predefinito')}</b><br>IP fissi: ${c.res.map(r=>esc(r.hostname+' '+r.ip)).join(', ')||'nessuno'}<br>DMZ: ${esc(c.dmz||'spento')} · UPnP: ${c.upnp?'acceso':'spento'}<br>Port forwarding: ${c.vs.length} regole (${c.vs.filter(r=>r.enable==='on').length} accese)`;}
+async function cfgApply(){const c=cfg();if(!confirm('Applico la configurazione salvata? Cambiando il MAC internet può cadere per qualche secondo.'))return;const L=$('cfg-log');L.textContent='';const log=t=>{L.textContent+=t+'\n';};busy(true);
+ const boost=async()=>{const n=await R(U('nat','setting'),{operation:'read'});return n&&n.boost_enable==='on';};
+ const step=async(nome,fn)=>{try{await fn();const b=await boost();log('✔ '+nome+' · NAT Boost '+(b?'acceso':'SPENTO'));return b;}catch(e){log('✖ '+nome+': '+e.message);return true;}};
+ try{
+  if(c.mac){await step('MAC personalizzato '+c.mac,async()=>{const m=await R(U('network','mac_clone_advanced'),{operation:'read'});if(m.mac_clone_type==='custom'&&m.mac_custom===c.mac)return;await R(U('network','mac_clone_advanced'),{operation:'write',mac_clone_type:'custom',mac_custom:c.mac});await new Promise(r=>setTimeout(r,5000));});}
+  await step('IP fissi',async()=>{let cur=await R(U('dhcps','reservation'),{operation:'load'});if(!Array.isArray(cur))cur=[];for(const r of c.res){if(cur.some(x=>(x.mac||'').toUpperCase()===r.mac.toUpperCase()))continue;await R(U('dhcps','reservation'),{operation:'insert',new:JSON.stringify({hostname:r.hostname,ip:r.ip,mac:r.mac,enable:'on'}),index:0});}});
+  await step('DMZ',async()=>{if(c.dmz)await R(U('nat','dmz'),{operation:'write',enable:'on',ipaddr:c.dmz});else await R(U('nat','dmz'),{operation:'write',enable:'off'});});
+  await step('UPnP',async()=>{await R(U('upnp','enable'),{operation:'write',enable:c.upnp?'on':'off'});});
+  await step('Port forwarding',async()=>{let cur=await R(U('nat','vs'),{operation:'load'});if(!Array.isArray(cur))cur=[];const rev=[...c.vs].reverse();for(const r of rev){if(cur.some(x=>x.protocol===r.protocol&&String(x.external_port)===String(r.external_port)))continue;await R(U('nat','vs'),{operation:'insert',new:JSON.stringify(r),index:0});}});
+  log('Fatto.');stat(true,'Collegato');toast('Configurazione applicata ✔');}catch(e){log('Errore: '+e.message);}finally{busy(false);}home();}
+async function cfgCapture(){if(!confirm('Salvo nell\'app la configurazione attuale del router (MAC, IP fissi, DMZ, UPnP, port forwarding)?'))return;
+ try{const m=await api('/api/raw',{path:'admin/network?form=mac_clone_advanced',params:{operation:'read'}});const res=await api('/api/raw',{path:'admin/dhcps?form=reservation',params:{operation:'load'}});const d=await api('/api/raw',{path:'admin/nat?form=dmz',params:{operation:'read'}});const u=await api('/api/raw',{path:'admin/upnp?form=enable',params:{operation:'read'}});const vs=await api('/api/raw',{path:'admin/nat?form=vs',params:{operation:'load'}});
+  const c={mac:m.mac_clone_type==='custom'?m.mac_custom:'',res:(Array.isArray(res)?res:[]).map(r=>({hostname:r.hostname||'',ip:r.ip,mac:r.mac})),dmz:d.enable==='on'?d.ipaddr:'',upnp:u.enable==='on',vs:(Array.isArray(vs)?vs:[]).map(r=>({name:r.name,protocol:r.protocol,external_port:String(r.external_port),internal_port:String(r.internal_port),ipaddr:r.ipaddr,enable:r.enable}))};
+  LS.set('mycfg',c);cfgSum();toast('Configurazione salvata ✔');}catch(e){toast('Errore: '+e.message);}}
 async function setup(again){const pw=again?$('pw2').value:$('pw').value;if(!pw)return toast('Inserisci la password');try{await api('/api/setup',{password:pw});toast('Collegato ✔');start();}catch(e){toast('Errore: '+e.message);}}
 async function start(){const s=await api('/api/state');if(!s.configured){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));$('t-setup').classList.add('on');document.querySelector('nav').style.display='none';stat(false,'Da configurare');return;}document.querySelector('nav').style.display='';show('home');await home();}
 start();
