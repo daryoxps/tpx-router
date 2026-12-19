@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
     private final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
     private ScheduledFuture<?> idleLogout;
     private RouterClient client;          // usato solo dal thread worker
-    private static final long IDLE_SECONDS = 25;
+    private static final long IDLE_SECONDS = 600;   // l'app aggiorna ogni 30 s, quindi la sessione resta viva
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
