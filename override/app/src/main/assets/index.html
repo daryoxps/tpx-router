@@ -2,307 +2,283 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220"><title>TPX Router</title>
 <style>
-:root{--bg:#0b1220;--card:#131c2e;--card2:#1a2540;--line:#24314d;--txt:#e7ecf5;--mut:#8b98b3;--acc:#3b82f6;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+:root{--bg:#0b1220;--card:#131c2e;--card2:#1a2540;--line:#24314f;--txt:#eef2fa;--mut:#8f9bb5;--acc:#4acbd6;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif;padding-bottom:84px}
-header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0b1220 70%,rgba(11,18,32,0));padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between}
-header h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.2px}
-header h1 span{color:var(--acc)}
-#st{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
-#dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,Roboto,sans-serif;padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0b1220 70%,rgba(11,18,32,0));padding:14px 18px 10px;display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:21px}header h1 span{color:var(--acc)}
+#st{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}#dot{width:9px;height:9px;border-radius:50%;background:var(--mut);display:inline-block}
 main{padding:0 14px}
 .tab{display:none}.tab.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0}
-.card h3{margin:0 0 4px;font-size:16px}
-.sub{color:var(--mut);font-size:13px;margin:0 0 8px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:16px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
-.row .l{flex:1;min-width:0}
-.row .t{font-weight:600}
-.row .d{color:var(--mut);font-size:13px}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.k{background:var(--card2);border-radius:14px;padding:12px}
-.k .n{font-size:12px;color:var(--mut)}.k .v{font-size:20px;font-weight:700;margin-top:2px}
-.on-t{color:var(--ok)}.off-t{color:var(--mut)}
-.sw{position:relative;width:52px;height:30px;flex:none}
-.sw input{opacity:0;width:0;height:0}
-.sw i{position:absolute;inset:0;background:#334155;border-radius:30px;transition:.2s}
-.sw i:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
-.sw input:checked+i{background:var(--ok)}.sw.pz input:checked+i{background:var(--warn)}.warn-t{color:var(--warn)}.sw input:checked+i:before{transform:translateX(22px)}
-input.f,select.f,textarea.f{background:#0a1020;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px system-ui;width:120px}
-textarea.f{width:100%;min-height:80px;font:13px monospace}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
-.grid2 label{font-size:13px;color:var(--mut)}.grid2 input{width:100%;margin-top:4px}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px}
-.btn.g{background:#334155}.btn.r{background:#b45309}.btn.w{width:100%;margin-top:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chip{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
-.chip b{font-size:15px}.chip small{color:var(--mut)}
-.chip.act{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
-.chip button{background:none;border:0;color:var(--mut);font-size:18px;padding:0 2px}
-.help{background:#0f1a30;border-left:3px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:13.5px;color:#c7d2e6;margin:8px 0}
-.help.w{border-color:var(--warn)}
-.ro{color:var(--mut);font-family:monospace}
-details.adv{margin-top:8px}details.adv summary{color:var(--acc);font-weight:600;padding:6px 0}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0d1526;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;border:0;color:var(--mut);font-size:11px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button.on{color:var(--acc)}nav svg{width:24px;height:24px}
-#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#1e293b;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+.row .l{flex:1;min-width:0}.row .t{font-weight:600}.row .d{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.sw{position:relative;width:50px;height:29px;flex:none}.sw input{display:none}
+.sw i{position:absolute;inset:0;background:#33415e;border-radius:20px;transition:.2s}
+.sw i:before{content:"";position:absolute;width:23px;height:23px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+i{background:var(--acc)}.sw input:checked+i:before{transform:translateX(21px)}
+.btn{background:var(--acc);color:#04202a;border:0;border-radius:13px;padding:12px 16px;font-weight:700;font-size:15px;margin-top:8px}
+.btn.g{background:var(--card2);color:var(--txt)}.btn.r{background:#7f1d1d;color:#fff}.btn.w{width:100%}
+.f{background:#0d1526;border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:10px 12px;font-size:15px;width:100%}
+label.fl{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* mappa di rete stile Tether */
+.map{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 4px}
+.node{text-align:center;width:31%}.node .ic{width:62px;height:62px;margin:0 auto 6px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;border:2px solid var(--line)}
+.node .ic svg{width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:1.8}
+.node b{display:block;font-size:13px}.node small{color:var(--mut);font-size:12px}
+.link{flex:1;height:2px;background:var(--acc);opacity:.6;margin-top:-30px}.link.off{background:var(--bad)}
+.node.bad .ic{border-color:var(--bad)}.node.okk .ic{border-color:var(--acc)}
+.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:20px;background:var(--card2);color:var(--mut)}
+.pill.on{background:rgba(34,197,94,.15);color:var(--ok)}.pill.wa{background:rgba(245,158,11,.15);color:var(--warn)}.pill.of{background:rgba(239,68,68,.15);color:var(--bad)}
+/* clienti */
+.cl{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.cl:first-child{border-top:0}
+.cl .av{width:42px;height:42px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none}
+.cl .av svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8}
+.cl .l{flex:1;min-width:0}.cl .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cl .d{color:var(--mut);font-size:12px}
+.cl .sp{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}
+.star{color:var(--warn);font-size:13px;margin-left:4px}
+/* strumenti */
+.tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center;font-size:13px;font-weight:600}
+.tool svg{width:28px;height:28px;stroke:var(--acc);fill:none;stroke-width:1.8;display:block;margin:0 auto 6px}
+.back{background:none;border:0;color:var(--acc);font-size:15px;font-weight:600;padding:4px 0 12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d1526;border-top:1px solid var(--line);display:flex;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}nav button.on{color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1f2a44;color:#fff;padding:11px 16px;border-radius:12px;opacity:0;transition:.25s;max-width:88%;text-align:center;z-index:20;font-size:14px}
 #toast.show{opacity:1;transform:translateX(-50%)}
-#busy{position:fixed;inset:0;background:rgba(5,10,20,.55);display:none;align-items:center;justify-content:center;z-index:20}
-#busy.show{display:flex}
-.spin{width:44px;height:44px;border:4px solid #334155;border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite}
+#busy{position:fixed;top:14px;right:50%;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;opacity:0;animation:s 1s linear infinite;z-index:30}#busy.show{opacity:1}
 @keyframes s{to{transform:rotate(360deg)}}
-.guide h4{margin:14px 0 4px;font-size:15px}.guide p{margin:0 0 6px;color:#c7d2e6;font-size:14px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:15}.sheet.on{display:flex}
+.sheet .in{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.ro{color:var(--mut);font-size:14px}
 </style></head><body>
 <header><h1>TPX <span>Router</span></h1><div id="st"><i id="dot"></i><span id="stt">...</span></div></header>
+<div id="busy"></div>
 <main>
-<section id="t-setup" class="tab"><div class="card"><h3>Benvenuto</h3><p class="sub">Inserisci la password del router una sola volta. Resta salvata solo su questo telefono. Devi essere collegato al Wi-Fi di casa. Se il router è appena stato ripristinato, la password che scrivi diventa la nuova password del router.</p>
-<input id="pw" class="f" type="password" style="width:100%" placeholder="Password del router"><button class="btn w" onclick="setup()">Collega</button></div></section>
+<!-- primo avvio -->
+<section id="t-setup" class="tab"><div class="card"><h3>Collega il router</h3>
+<p class="sub">Scrivi la password del router una volta sola: resta salvata su questo telefono e l'app entra da sola ogni volta. Devi essere collegato al Wi-Fi di casa.</p>
+<input id="pw" class="f" type="password" placeholder="Password del router"><button class="btn w" onclick="setup()">Collega</button></div></section>
 
+<!-- HOME -->
 <section id="t-home" class="tab">
-<div class="card"><h3>Stato</h3><div class="kpi">
-<div class="k"><div class="n">QoS</div><div class="v" id="k-qos">-</div></div>
-<div class="k"><div class="n">NAT Boost</div><div class="v" id="k-boost">-</div></div>
-<div class="k"><div class="n">DMZ</div><div class="v" id="k-dmz">-</div></div>
-<div class="k"><div class="n">UPnP</div><div class="v" id="k-upnp">-</div></div></div>
-<button class="btn g w" onclick="home()">Aggiorna</button></div>
-<div class="card"><h3>Interruttori rapidi</h3>
-<div class="row"><div class="l"><div class="t">QoS</div><div class="d" id="d-qos">Controllo della banda</div></div><label class="sw"><input type="checkbox" id="s-qos" onchange="tog('qos',this)"><i></i></label></div>
-<div class="row"><div class="l"><div class="t">NAT Boost</div><div class="d" id="d-boost">Accelerazione hardware</div></div><label class="sw" style="pointer-events:none;opacity:.85"><input type="checkbox" id="s-boost" disabled><i></i></label></div>
-<div class="row"><div class="l"><div class="t">DMZ</div><div class="d" id="d-dmz">Tutte le porte verso un dispositivo</div></div><label class="sw"><input type="checkbox" id="s-dmz" onchange="tog('dmz',this)"><i></i></label></div>
-<div class="row"><div class="l"><div class="t">UPnP</div><div class="d">Apertura automatica delle porte</div></div><label class="sw"><input type="checkbox" id="s-upnp" onchange="tog('upnp',this)"><i></i></label></div>
-<div class="help w">Con il QoS acceso il NAT Boost resta "acceso" nelle impostazioni ma va in pausa: il router non accelera finché il QoS è attivo. Spegni il QoS e torna a lavorare da solo. I limiti di velocità per dispositivo, che lo bloccavano, sono stati tolti dall'app.</div>
-<div class="row"><div class="l"><div class="t">Riavvia router</div><div class="d">La rete sparisce per circa 3 minuti</div></div><button class="btn r" onclick="reboot()">Riavvia</button></div></div>
-<div class="card"><h3>Profili QoS</h3><p class="sub">Tocca un profilo per attivarlo subito.</p><div class="chips" id="home-presets"></div></div>
-</section>
-
-<section id="t-qos" class="tab">
-<div class="card"><h3>QoS</h3><p class="sub">Imposta la banda massima che il router lascia passare.</p>
-<div class="row"><div class="l"><div class="t">QoS attivo</div><div class="d" id="q-now">-</div></div><label class="sw"><input type="checkbox" id="s-qos2" onchange="tog('qos',this)"><i></i></label></div>
-<div class="grid2"><label>Download (Mbps)<input id="q-down" class="f" type="number" inputmode="numeric"></label><label>Upload (Mbps)<input id="q-up" class="f" type="number" inputmode="numeric"></label></div>
-<button class="btn w" onclick="applyQos()">Applica questi valori</button>
-<div class="grid2" style="margin-top:14px"><input id="p-name" class="f" placeholder="Nome profilo" style="width:100%"><button class="btn g" onclick="savePreset()">Salva come profilo</button></div>
+<div class="card"><div class="map">
+ <div class="node" id="n-inet"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><b>Internet</b><small id="h-inet">...</small></div>
+ <div class="link" id="l-inet"></div>
+ <div class="node okk"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 13V6M12 13V4M17 13V6M7 17h.01M11 17h.01"/></svg></div><b>Archer AX72 Pro</b><small id="h-ip">...</small></div>
+ <div class="link"></div>
+ <div class="node okk" onclick="show('cli')"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="2"/><rect x="16" y="9" width="6" height="11" rx="1.5"/><path d="M6 18h6"/></svg></div><b id="h-ncl">-</b><small>Client</small></div>
+</div></div>
+<div class="card"><h3>Wi-Fi</h3>
+ <div class="row"><div class="l"><div class="t">2,4 GHz</div><div class="d" id="h-w2">...</div></div><label class="sw"><input type="checkbox" id="h-s2" onchange="wTog('2g',this)"><i></i></label></div>
+ <div class="row"><div class="l"><div class="t">5 GHz</div><div class="d" id="h-w5">...</div></div><label class="sw"><input type="checkbox" id="h-s5" onchange="wTog('5g',this)"><i></i></label></div>
 </div>
-<div class="card"><h3>I tuoi profili</h3><div class="chips" id="qos-presets"></div></div>
-<div class="card"><h3>Impostazioni nascoste del QoS</h3>
-<div class="help w">Parametri non documentati da TP-Link e invisibili nel pannello originale. Cambiali per fare test: se qualcosa non va, usa "Ripristina valori originali" in Avanzate.</div>
-<div id="qos-adv"></div><button class="btn w" onclick="saveSec('smart_network','qos','qos-adv')">Salva</button></div>
+<div class="card"><h3>Gioco</h3>
+ <div class="row"><div class="l"><div class="t">QoS</div><div class="d" id="h-qos">...</div></div><label class="sw"><input type="checkbox" id="h-sq" onchange="qosTog(this)"><i></i></label></div>
+ <div class="row"><div class="l"><div class="t">NAT Boost</div><div class="d" id="h-boost">...</div></div><span class="pill" id="h-bp">-</span></div>
+ <div class="row"><div class="l"><div class="t">DMZ</div><div class="d" id="h-dmz">...</div></div><label class="sw"><input type="checkbox" id="h-sd" onchange="dmzTog(this)"><i></i></label></div>
+ <div class="row"><div class="l"><div class="t">UPnP</div><div class="d">Apertura automatica delle porte</div></div><label class="sw"><input type="checkbox" id="h-su" onchange="upnpTog(this)"><i></i></label></div>
+</div>
 </section>
 
-<section id="t-dev" class="tab">
-<div class="card"><h3>Priorità dispositivi</h3><p class="sub">Interruttore = priorità alta (il router ha solo sì/no, niente media o bassa). Funziona solo con il QoS attivo. Scegli la durata qui sotto prima di accenderla.</p>
-<div class="row"><div class="l"><div class="t">Durata priorità</div></div><select id="prio-t" class="f"><option value="-1">Sempre</option><option value="1">1 ora</option><option value="2">2 ore</option><option value="4">4 ore</option></select></div>
-<div id="dev"></div><button class="btn g w" onclick="loadDev()">Aggiorna elenco</button></div>
+<!-- CLIENT -->
+<section id="t-cli" class="tab">
+<div class="card"><h3 id="c-title">Client</h3><div id="c-list"><p class="sub">Caricamento...</p></div></div>
+<p class="sub" style="padding:0 6px">Tocca un dispositivo per dargli la priorità alta (funziona quando il QoS è acceso). <span class="star">★</span> = priorità attiva.</p>
 </section>
 
-<section id="t-wifi" class="tab">
-<div class="help w">Se modifichi la banda a cui è collegato questo telefono, l'app perde il collegamento per qualche secondo.</div>
-<div class="card"><h3>Smart Connect</h3><div class="row"><div class="l"><div class="t">Unisci 2,4 e 5 GHz</div><div class="d">Una sola rete, il router sceglie la banda</div></div><label class="sw"><input type="checkbox" id="w-sc" onchange="wSc(this)"><i></i></label></div></div>
-<div class="card"><h3>Wi-Fi 2,4 GHz</h3><div id="w-2g"><p class="sub">Caricamento...</p></div><button class="btn w" onclick="wSave('2g')">Salva 2,4 GHz</button></div>
-<div class="card"><h3>Wi-Fi 5 GHz</h3><div id="w-5g"><p class="sub">Caricamento...</p></div><button class="btn w" onclick="wSave('5g')">Salva 5 GHz</button></div>
-<button class="btn g w" onclick="wLoad()">Aggiorna</button>
-</section>
+<!-- STRUMENTI -->
+<section id="t-tools" class="tab">
+<div id="tl-grid"><div class="tools">
+ <div class="tool" onclick="tool('wifi')"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Wi-Fi</div>
+ <div class="tool" onclick="tool('qos')"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>QoS</div>
+ <div class="tool" onclick="tool('pf')"><svg viewBox="0 0 24 24"><path d="M4 7h12l-3-3M20 17H8l3 3"/></svg>Port forwarding</div>
+ <div class="tool" onclick="tool('dmz')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>DMZ</div>
+ <div class="tool" onclick="tool('upnp')"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M4 21h16"/></svg>UPnP</div>
+ <div class="tool" onclick="reboot()"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg>Riavvia</div>
+ <div class="tool" onclick="tool('app')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Password app</div>
+</div></div>
 
-<section id="t-adv" class="tab">
-<div class="card"><h3>Port forwarding</h3><p class="sub">Regole salvate: accendile o spegnile. Con DMZ + UPnP non servono.</p><div id="pf"></div>
-<details class="adv"><summary>Aggiungi regola</summary>
-<div class="grid2"><label>Nome<input id="pf-n" class="f"></label><label>IP<input id="pf-ip" class="f" value="192.168.0.182"></label>
-<label>Porta esterna<input id="pf-e" class="f" placeholder="3074 o 3478-3480"></label><label>Porta interna<input id="pf-i" class="f"></label>
-<label>Protocollo<select id="pf-p" class="f" style="width:100%"><option>UDP</option><option>TCP</option><option value="ALL">TCP+UDP</option></select></label></div>
-<button class="btn w" onclick="pfAdd()">Aggiungi</button></details>
-<button class="btn g w" onclick="pfLoad()">Aggiorna</button></div>
-<div id="adv"></div>
-<div class="card"><h3>Comando libero</h3><p class="sub">Per esperti: invia qualsiasi comando al router.</p>
-<input id="rp" class="f" style="width:100%" value="admin/smart_network?form=game_accelerator">
-<textarea id="rj" class="f" style="margin-top:8px">{"operation":"loadDevice"}</textarea>
-<button class="btn w" onclick="raw()">Invia</button><pre id="ro" style="white-space:pre-wrap;font-size:12px;max-height:300px;overflow:auto"></pre></div>
-<div class="card"><h3>La mia configurazione</h3>
-<p class="sub">Le tue impostazioni salvate nell'app: MAC personalizzato, VLAN 835, IP fisso PS5, DMZ, UPnP e regole di port forwarding. Dopo un ripristino di fabbrica premi "Applica" e l'app rimette tutto, controllando il NAT Boost a ogni passo. Il NAT Boost non viene mai toccato.</p>
-<div id="cfg-sum" class="help"></div>
-<button class="btn w" onclick="cfgApply()">Applica la mia configurazione</button>
-<button class="btn g w" onclick="cfgCapture()">Salva configurazione attuale del router</button>
-<pre id="cfg-log" style="white-space:pre-wrap;font-size:12px;max-height:300px;overflow:auto"></pre></div>
-<div class="card"><h3>Sicurezza</h3>
-<button class="btn r w" onclick="factoryReset()">Ripristino di fabbrica del router</button>
-<p class="sub" style="margin-top:8px">Cancella tutte le impostazioni del router, come il tasto reset. Il Wi-Fi torna con nome e password dell'etichetta. Poi ricollega il telefono, apri l'app, scrivi la password che vuoi (diventa quella nuova) e premi "Applica la mia configurazione".</p>
-<input id="pw2" class="f" type="password" style="width:100%;margin-top:8px" placeholder="Nuova password router"><button class="btn g w" onclick="setup(1)">Aggiorna password</button></div>
-</section>
+<div id="tl-wifi" class="tl" style="display:none"><button class="back" onclick="tool()">‹ Strumenti</button>
+ <div class="card"><div class="row"><div class="l"><div class="t">Smart Connect</div><div class="d">Una sola rete per 2,4 e 5 GHz</div></div><label class="sw"><input type="checkbox" id="w-sc" onchange="wSc(this)"><i></i></label></div></div>
+ <div class="card"><h3>2,4 GHz</h3><div id="w-2g"></div><button class="btn w" onclick="wSave('2g')">Salva</button></div>
+ <div class="card"><h3>5 GHz</h3><div id="w-5g"></div><button class="btn w" onclick="wSave('5g')">Salva</button></div>
+ <p class="sub" style="padding:0 6px">Se cambi la rete a cui è collegato il telefono, l'app perde il collegamento per qualche secondo.</p></div>
 
-<section id="t-guide" class="tab"><div class="card guide">
-<h3>Guida rapida</h3>
-<h4>QoS</h4><p>Il router limita la banda totale ai valori che imposti e gestisce lui la coda, facendo passare prima i dispositivi in priorità alta. Così il ping non sale quando qualcuno scarica o guarda video. Per funzionare il valore deve stare sotto la velocità reale della linea. Su questo router, a quasi 1 Gbps, conviene stare intorno a 600-700 in download.</p>
-<h4>NAT Boost</h4><p>È l'accelerazione hardware: un chip dedicato gestisce il traffico al posto del processore, così hai tutta la velocità. Il router lo segnala come <b>non compatibile con il QoS</b>: quando accendi il QoS il NAT Boost si spegne, il traffico passa dal processore (dual-core da 1 GHz) e la velocità massima cala. Per questo con il QoS acceso perdi banda.</p>
-<h4>Posso accenderli insieme?</h4><p>No. Test fatto: col QoS acceso il NAT Boost resta "acceso" nelle impostazioni, ma il router lo dichiara non compatibile e smette di accelerare. Quando spegni il QoS riparte da solo, senza riavvio. Port forwarding, DMZ e UPnP non lo toccano. I limiti di velocità per dispositivo invece lo bloccano: per questo l'app non li ha. Non esiste un NAT Boost per singolo dispositivo.</p><h4>Quale scegliere?</h4><p><b>Rete tranquilla</b>: QoS spento e NAT Boost acceso, cioè massima velocità e latenza minima. <b>Casa piena</b> (streaming, download): profilo QoS gaming, che protegge il ping. Fai le tue prove e confronta con waveform.com/tools/bufferbloat.</p>
-<h4>DMZ</h4><p>Apre tutte le porte verso un dispositivo (la tua PS5), così il NAT risulta il più aperto possibile. Il prezzo è che quel dispositivo è esposto direttamente a internet. Per una console il rischio è basso.</p>
-<h4>UPnP</h4><p>Permette a console e app di aprire da sole le porte che servono. Con la DMZ attiva è quasi superfluo per la PS5, ma aiuta gli altri dispositivi.</p>
-<h4>Pesi di priorità (alta, media, bassa)</h4><p>Sono percentuali nascoste del QoS (di fabbrica 90, 30 e 10): la quota di banda per ciascuna classe di traffico. Non sono assegnabili al singolo dispositivo, che ha solo la priorità sì/no. TP-Link non le documenta: cambiale poco alla volta e misura.</p>
-<h4>Controllo di flusso (WAN/LAN)</h4><p>Quando il buffer è pieno, la porta chiede all'altro apparecchio di aspettare invece di perdere pacchetti. Acceso: meno pacchetti persi a linea satura, qualche micro-pausa in più. Spento: niente pause, ma possibili perdite. Di fabbrica è acceso. La differenza è minima: provalo con Waveform.</p>
-<h4>Port forwarding, DMZ, UPnP</h4><p>Fanno lo stesso lavoro. Con DMZ + UPnP accesi le regole manuali non servono e possono impedire alla PS5 di aprire quelle porte con UPnP: per questo le tieni salvate ma spente.</p>
-<h4>Wi-Fi</h4><p>Se cambi nome o password o spegni la banda a cui è collegato il telefono, l'app perde il collegamento: ricollegati alla rete nuova.</p>
-<h4>OFDMA</h4><p>Funzione Wi-Fi 6 utile con tanti dispositivi wireless. Spenta (come ora) può ridurre la latenza in Wi-Fi. Per la PS5 via cavo è irrilevante.</p>
-<h4>Riavvii</h4><p>Alcune modifiche, come il NAT Boost, possono far riavviare il router: la rete sparisce per circa 3 minuti, poi torna da sola.</p>
-</div></section>
+<div id="tl-qos" class="tl" style="display:none"><button class="back" onclick="tool()">‹ Strumenti</button>
+ <div class="card"><div class="row"><div class="l"><div class="t">QoS</div><div class="d" id="q-now">...</div></div><label class="sw"><input type="checkbox" id="q-s" onchange="qosTog(this)"><i></i></label></div>
+ <div class="grid2"><div><label class="fl">Download (Mbps)</label><input id="q-down" class="f" type="number" inputmode="numeric"></div><div><label class="fl">Upload (Mbps)</label><input id="q-up" class="f" type="number" inputmode="numeric"></div></div>
+ <button class="btn w" onclick="qosSave()">Salva velocità e accendi</button>
+ <p class="sub" style="margin-top:10px">Col QoS acceso il NAT Boost va in pausa; spegnendolo riparte da solo.</p></div>
+ <div class="card"><h3>Priorità dispositivi</h3><div class="row"><div class="l"><div class="t">Durata</div></div><select id="q-per" class="f" style="width:auto"><option value="-1">Sempre</option><option value="1">1 ora</option><option value="2">2 ore</option><option value="4">4 ore</option></select></div><div id="q-prio"></div></div></div>
+
+<div id="tl-pf" class="tl" style="display:none"><button class="back" onclick="tool()">‹ Strumenti</button>
+ <div class="card"><h3>Port forwarding</h3><div id="pf"></div></div>
+ <div class="card"><h3>Nuova regola</h3>
+  <label class="fl">Nome</label><input id="pf-n" class="f">
+  <label class="fl">Dispositivo</label><select id="pf-ip" class="f"></select>
+  <div class="grid2"><div><label class="fl">Porta esterna</label><input id="pf-e" class="f" placeholder="3074 o 3478-3480"></div><div><label class="fl">Porta interna</label><input id="pf-i" class="f" placeholder="uguale"></div></div>
+  <label class="fl">Protocollo</label><select id="pf-p" class="f"><option value="ALL">TCP+UDP</option><option>UDP</option><option>TCP</option></select>
+  <button class="btn w" onclick="pfAdd()">Aggiungi</button></div></div>
+
+<div id="tl-dmz" class="tl" style="display:none"><button class="back" onclick="tool()">‹ Strumenti</button>
+ <div class="card"><div class="row"><div class="l"><div class="t">DMZ</div><div class="d" id="z-now">...</div></div><label class="sw"><input type="checkbox" id="z-s" onchange="dmzTog(this)"><i></i></label></div>
+ <label class="fl">Dispositivo</label><select id="z-ip" class="f"></select><button class="btn w" onclick="dmzSave()">Salva e accendi</button>
+ <p class="sub" style="margin-top:10px">Manda al dispositivo scelto tutto il traffico in entrata. Usalo solo per la console.</p></div></div>
+
+<div id="tl-upnp" class="tl" style="display:none"><button class="back" onclick="tool()">‹ Strumenti</button>
+ <div class="card"><div class="row"><div class="l"><div class="t">UPnP</div><div class="d">I dispositivi aprono da soli le porte che servono</div></div><label class="sw"><input type="checkbox" id="u-s" onchange="upnpTog(this)"><i></i></label></div></div>
+ <div class="card"><h3>Porte aperte ora</h3><div id="u-list"><p class="sub">Caricamento...</p></div></div></div>
+
+<div id="tl-app" class="tl" style="display:none"><button class="back" onclick="tool()">‹ Strumenti</button>
+ <div class="card"><h3>Password del router</h3><p class="sub">Aggiornala qui se la cambi sul router.</p><input id="pw2" class="f" type="password" placeholder="Nuova password"><button class="btn w" onclick="setPw()">Salva</button>
+ <p class="sub" style="margin-top:10px" id="ver"></p></div></div>
+</section>
 </main>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sheet-in"></div></div>
+<div id="toast"></div>
 <nav>
-<button data-t="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-<button data-t="qos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>QoS</button>
-<button data-t="dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Dispositivi</button>
-<button data-t="wifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Wi-Fi</button>
-<button data-t="adv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Avanzate</button>
-<button data-t="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Guida</button>
+ <button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+ <button data-t="cli"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="2"/><rect x="16" y="9" width="6" height="11" rx="1.5"/><path d="M6 18h6"/></svg>Client</button>
+ <button data-t="tools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Strumenti</button>
 </nav>
-<div id="toast"></div><div id="busy"><div class="spin"></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-let H={};
+const OO=v=>v==='on';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600);}
-function busy(b){$('busy').classList.toggle('show',b);}
+let BZ=0;function busy(b){BZ+=b?1:-1;$('busy').classList.toggle('show',BZ>0);}
 function stat(ok,t){$('dot').style.background=ok?'var(--ok)':'var(--bad)';$('stt').textContent=t;}
 
-// ---- collegamento al client Java (login cifrato, sessione automatica) ----
+// ---- ponte con l'app Android (login automatico con la password salvata) ----
 const PEND={};let RID=0;
 window.__cb=(id,ok,res)=>{const p=PEND[id];if(!p)return;delete PEND[id];ok?p.res(res):p.rej(new Error(res));};
-function R(path,params){return new Promise((res,rej)=>{const id='r'+(++RID);PEND[id]={res,rej};Android.call(id,path,JSON.stringify(params));}).then(txt=>{let j;try{j=JSON.parse(txt);}catch(e){throw new Error('Risposta non valida dal router');}if(j.success===false)throw new Error('Il router ha rifiutato il comando ('+(j.errorcode??'errore')+')');return j.data;});}
+function R(path,params){busy(true);return new Promise((res,rej)=>{const id='r'+(++RID);PEND[id]={res,rej};Android.call(id,path,JSON.stringify(params||{}));})
+ .then(txt=>{let j;try{j=JSON.parse(txt);}catch(e){throw new Error('Risposta non valida dal router');}if(j.success===false)throw new Error('Il router ha rifiutato il comando ('+(j.errorcode??'errore')+')');stat(true,'Collegato');return j.data;})
+ .catch(e=>{stat(false,'Non collegato');throw e;}).finally(()=>busy(false));}
 const U=(m,f)=>`admin/${m}?form=${f}`;
-const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}},set(k,v){localStorage.setItem(k,JSON.stringify(v));}};
-const DEF_PRESETS=[{name:'Gaming',down:600,up:1000},{name:'Linea piena',down:1000,up:1000}];
-function presets(){let p=LS.get('presets',null);if(!p){p=DEF_PRESETS;LS.set('presets',p);}return p;}
-function backupOnce(m,f,v){if(!v||typeof v!=='object'||Array.isArray(v))return;const b=LS.get('backup',{});if(!b[m+'/'+f]){b[m+'/'+f]=v;LS.set('backup',b);}}
-async function rd(m,f){const v=await R(U(m,f),{operation:'read'});backupOnce(m,f,v);return v;}
-async function wr(m,f,d){return R(U(m,f),Object.assign({},d,{operation:'write'}));}
-async function backend(p,b){
- const url=new URL(p,'http://x');const path=url.pathname,q=url.searchParams;b=b||{};
- if(path==='/api/state')return{configured:Android.hasPassword()};
- if(path==='/api/setup'){Android.setPassword(b.password);try{await rd('upnp','enable');}catch(e){Android.setPassword('');throw e;}return true;}
- if(path==='/api/home')return{qos:await rd('smart_network','qos'),nat:await rd('nat','setting'),dmz:await rd('nat','dmz'),upnp:await rd('upnp','enable'),presets:presets()};
- if(path==='/api/toggle'){const v=b.on?'on':'off';
-  if(b.what==='qos'){const d=await rd('smart_network','qos');d.enable=v;await wr('smart_network','qos',d);}
-  else if(b.what==='boost'){throw new Error('Il NAT Boost non si modifica dall\'app');}
-  else if(b.what==='dmz'){const d=await rd('nat','dmz');d.enable=v;if(b.ip)d.ipaddr=b.ip;await wr('nat','dmz',d);}
-  else if(b.what==='upnp'){const d=await rd('upnp','enable');d.enable=v;await wr('upnp','enable',d);}
-  return true;}
- if(path==='/api/qos/apply'){const dn=parseInt(b.down),up=parseInt(b.up);if(!(dn>=1&&dn<=2500&&up>=1&&up<=2500))throw new Error('Valori fuori range (1-2500 Mbps)');
-  const d=await rd('smart_network','qos');Object.assign(d,{enable:'on',down_band:String(dn),up_band:String(up),down_unit:'mbps',up_unit:'mbps'});await wr('smart_network','qos',d);return true;}
- if(path==='/api/presets/save'){const n=(b.name||'').trim().slice(0,30);if(!n)throw new Error('Dai un nome al profilo');let pr=presets().filter(x=>x.name.toLowerCase()!==n.toLowerCase());pr.push({name:n,down:parseInt(b.down),up:parseInt(b.up)});LS.set('presets',pr);return pr;}
- if(path==='/api/presets/delete'){const pr=presets().filter(x=>x.name!==b.name);LS.set('presets',pr);return pr;}
- if(path==='/api/read')return rd(q.get('m'),q.get('f'));
- if(path==='/api/write')return wr(b.m,b.f,b.data);
- if(path==='/api/devices')return R(U('smart_network','game_accelerator'),{operation:'loadDevice'});
- if(path==='/api/prio'){const it=b.item;const nw=Object.assign({},it,{enablePriority:!!b.enable,time_mode:'period',timePeriod:String(b.period||'-1')});return R(U('smart_network','device_priority'),{operation:'update',key:it.key,new:JSON.stringify(nw),old:JSON.stringify(it)});}
- if(path==='/api/factory')return R(U('firmware','config'),{operation:'factory',all:false});
- if(path==='/api/pf')return R(U('nat','vs'),{operation:'load'});
- if(path==='/api/pf/set'){const it=b.item;const nw=Object.assign({},it,{enable:b.on?'on':'off'});return R(U('nat','vs'),{operation:'update',key:it.key,new:JSON.stringify(nw),old:JSON.stringify(it)});}
- if(path==='/api/pf/add')return R(U('nat','vs'),{operation:'insert',new:JSON.stringify(b.rule),index:0});
- if(path==='/api/pf/del')return R(U('nat','vs'),{operation:'remove',key:b.item.key,index:b.idx});
- if(path==='/api/reboot')return R(U('system','reboot'),{operation:'reboot'});
- if(path==='/api/raw'){if(/client_speed_limit|speed_limit/i.test(String(b.path)))throw new Error('Bloccato: i limiti per dispositivo bloccano il NAT Boost');if(/nat\?form=setting/i.test(String(b.path))&&(b.params||{}).operation==='write')throw new Error('Bloccato: spegnere il NAT Boost lo blocca fino al ripristino di fabbrica');}
- if(path==='/api/raw')return R(String(b.path).replace(/^\/+/,''),b.params||{});
- throw new Error('Comando sconosciuto');}
-async function api(p,b){busy(true);try{const d=await backend(p,b);stat(true,'Collegato');return d;}catch(e){stat(false,'Errore');throw e;}finally{busy(false);}}
+const rd=(m,f)=>R(U(m,f),{operation:'read'});
+const wr=(m,f,d)=>R(U(m,f),Object.assign({},d,{operation:'write'}));
+const err=e=>toast('Errore: '+e.message);
 
-function show(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
- if(t==='qos')loadQosAdv();if(t==='dev'&&!$('dev').innerHTML)loadDev();if(t==='adv'){cfgSum();if(!$('adv').innerHTML){buildAdv();pfLoad();}}if(t==='wifi')wLoad();window.scrollTo(0,0);}
+// ---- navigazione ----
+let CUR='home';
+function show(t){CUR=t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ if(t==='home')loadHome();if(t==='cli')loadCli();if(t==='tools')tool();window.scrollTo(0,0);}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+let TOOL='';
+function tool(n){TOOL=n||'';$('tl-grid').style.display=n?'none':'';document.querySelectorAll('.tl').forEach(x=>x.style.display=x.id==='tl-'+n?'':'none');
+ if(n==='wifi')wLoad();if(n==='qos')qLoad();if(n==='pf')pfLoad();if(n==='dmz')zLoad();if(n==='upnp')uLoad();if(n==='app')$('ver').textContent='Versione app '+Android.version();window.scrollTo(0,0);}
 
-const OO=v=>v==='on';
-function setK(id,on,txt){const e=$(id);e.textContent=txt;e.className='v '+(on?'on-t':'off-t');}
-function presetChips(box,list,cur,del){box.innerHTML='';list.forEach(p=>{const act=cur&&cur.enable==='on'&&+cur.down_band===+p.down&&+cur.up_band===+p.up;const c=document.createElement('div');c.className='chip'+(act?' act':'');c.innerHTML=`<div onclick=""><b>${esc(p.name)}</b><br><small>${p.down} / ${p.up} Mbps</small></div>`+(del?'<button title="Elimina">✕</button>':'');c.firstChild.onclick=()=>applyPreset(p);if(del)c.querySelector('button').onclick=e=>{e.stopPropagation();delPreset(p.name)};box.appendChild(c);});if(!list.length)box.innerHTML='<p class="sub">Nessun profilo salvato.</p>';}
-function render(){const q=H.qos||{},n=H.nat||{},d=H.dmz||{},u=H.upnp||{};
- setK('k-qos',OO(q.enable),OO(q.enable)?`${q.down_band}/${q.up_band}`:'Spento');
- setK('k-boost',OO(n.boost_enable)&&!OO(q.enable),OO(n.boost_enable)?(OO(q.enable)?'In pausa':'Attivo'):'Spento');{const pz=OO(n.boost_enable)&&OO(q.enable);$('s-boost').parentNode.classList.toggle('pz',pz);if(pz)$('k-boost').className='v warn-t';}if(!OO(n.boost_enable)){$('d-boost').textContent='Spento e bloccato dal router: serve il ripristino di fabbrica';}else $('d-boost').textContent=OO(n.boost_enable)?(OO(q.enable)?'Acceso ma in pausa: il QoS è attivo':'Accelerazione hardware attiva'):'Accelerazione hardware spenta';
- setK('k-dmz',OO(d.enable),OO(d.enable)?(d.ipaddr||'Acceso'):'Spento');
- setK('k-upnp',OO(u.enable),OO(u.enable)?'Acceso':'Spento');
- $('s-qos').checked=$('s-qos2').checked=OO(q.enable);$('s-boost').checked=OO(n.boost_enable);$('s-dmz').checked=OO(d.enable);$('s-upnp').checked=OO(u.enable);
- $('d-qos').textContent=OO(q.enable)?`Attivo: ${q.down_band} giù / ${q.up_band} su (Mbps)`:'Spento: linea piena';
- $('d-dmz').textContent=d.ipaddr?`Verso ${d.ipaddr}`:'Tutte le porte verso un dispositivo';
- $('q-now').textContent=OO(q.enable)?`Ora: ${q.down_band} / ${q.up_band} Mbps`:'Ora: spento';
- if(document.activeElement!==$('q-down'))$('q-down').value=q.down_band||'';if(document.activeElement!==$('q-up'))$('q-up').value=q.up_band||'';
- renderPresets();}
-function renderPresets(){const q=H.qos||{};presetChips($('home-presets'),H.presets||[],q,false);presetChips($('qos-presets'),H.presets||[],q,true);}
-async function home(){try{H=await api('/api/home');render();}catch(e){toast('Errore: '+e.message);}}
-async function tog(w,el){const on=el.checked;let ip;if(w==='dmz'&&on&&!(H.dmz&&H.dmz.ipaddr)){ip=prompt('IP del dispositivo per la DMZ (es. 192.168.0.182)');if(!ip){el.checked=false;return;}}
- if(w==='boost'&&!confirm('Cambiare il NAT Boost può far riavviare il router (circa 3 minuti). Continuare?')){el.checked=!on;return;}
- try{const r=await api('/api/toggle',{what:w,on,ip});if(w==='boost'&&r&&r.boost!==undefined&&r.boost!==(on?'on':'off'))toast('Il router ha rifiutato: NAT Boost resta '+(r.boost==='on'?'acceso':'spento'));else toast(w==='boost'?'Accettato. Se il Wi-Fi sparisce, il router si sta riavviando (3 min)':'Fatto ✔');await home();}catch(e){el.checked=!on;toast('Errore: '+e.message);}}
-async function applyPreset(p){try{await api('/api/qos/apply',{down:p.down,up:p.up});toast(`Profilo "${p.name}" attivo ✔`);await home();}catch(e){toast('Errore: '+e.message);}}
-async function applyQos(){const d=+$('q-down').value,u=+$('q-up').value;if(!d||!u)return toast('Inserisci download e upload');try{await api('/api/qos/apply',{down:d,up:u});toast('QoS applicato ✔');await home();}catch(e){toast('Errore: '+e.message);}}
-async function savePreset(){const d=+$('q-down').value,u=+$('q-up').value,n=$('p-name').value.trim();if(!n)return toast('Scrivi un nome per il profilo');if(!d||!u)return toast('Inserisci download e upload');try{H.presets=await api('/api/presets/save',{name:n,down:d,up:u});$('p-name').value='';renderPresets();toast('Profilo salvato ✔');}catch(e){toast('Errore: '+e.message);}}
-async function delPreset(n){if(!confirm('Eliminare il profilo "'+n+'"?'))return;try{H.presets=await api('/api/presets/delete',{name:n});renderPresets();}catch(e){toast('Errore: '+e.message);}}
+// ---- dati comuni ----
+let DEV=[];
+async function devices(){const d=await R(U('smart_network','game_accelerator'),{operation:'loadDevice'});DEV=Array.isArray(d)?d:[];return DEV;}
+const online=d=>d.deviceTag&&d.deviceTag!=='offline'&&d.ip&&d.ip!=='0.0.0.0';
+const conn=t=>t==='5G'?'Wi-Fi 5 GHz':t==='2.4G'?'Wi-Fi 2,4 GHz':t==='wired'||t==='WIRED'?'Cavo':t==='offline'?'Non connesso':(t||'');
+function kbps(v){v=+v||0;return v>=1024?(v/1024).toFixed(1)+' MB/s':v+' KB/s';}
+const ICO={'Game Console':'<path d="M6 9h12a4 4 0 0 1 0 8c-2 0-3-2-6-2s-4 2-6 2a4 4 0 0 1 0-8zM8 12v2M7 13h2M16 13h.01"/>',Mobile:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',Desktop:'<rect x="2" y="4" width="20" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',Television:'<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/>',Laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>'};
+const ico=t=>`<svg viewBox="0 0 24 24">${ICO[t]||'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l2 2"/>'}</svg>`;
+function devOptions(sel,cur){const L=DEV.filter(d=>d.ip&&d.ip!=='0.0.0.0'||d.mac);sel.innerHTML=L.map(d=>{const ip=d.ip&&d.ip!=='0.0.0.0'?d.ip:'';return ip?`<option value="${esc(ip)}" ${ip===cur?'selected':''}>${esc(d.deviceName||d.mac)} · ${esc(ip)}</option>`:'';}).join('')+(cur&&!L.some(d=>d.ip===cur)?`<option value="${esc(cur)}" selected>${esc(cur)}</option>`:'')+'<option value="__">Altro indirizzo IP...</option>';}
+function pickIp(sel){if(sel.value!=='__')return sel.value;const ip=prompt('Indirizzo IP (es. 192.168.0.182)');return ip&&/^\d+\.\d+\.\d+\.\d+$/.test(ip.trim())?ip.trim():'';}
 
-const LBL={max_wan_speed:'Velocità massima porta WAN',enable_app:'QoS per applicazione',max_down_band:'Download massimo impostabile',enable:'Attivo',high:'Peso priorità ALTA (%)',middle:'Peso priorità MEDIA (%)',low:'Peso priorità BASSA (%)',up_band:'Banda upload',down_band:'Banda download',max_up_band:'Upload massimo impostabile',time:'Parametro "time"',qos_iptv_compatible:'Compatibilità IPTV',down_unit:'Unità download',up_unit:'Unità upload',enable_phy:'QoS su porta fisica',boost_support:'NAT Boost supportato',boost_traffic_compatible:'Compatibile con statistiche traffico',boost_enable:'NAT Boost',boost_qos_compatible:'Compatibile con QoS',reboot_time:'Tempo di riavvio (s)',ipaddr:'Indirizzo IP',rx_enable:'Ricezione (RX)',tx_enable:'Trasmissione (TX)',power_mode:'Modalità energia',time_start:'Ora inizio',time_end:'Ora fine'};
-const RO=['max_wan_speed','max_down_band','max_up_band','boost_support','boost_traffic_compatible','boost_qos_compatible','reboot_time','down_unit','up_unit'];
-function field(k,v){const n=`<div class="l"><div class="t">${LBL[k]||k}</div><div class="d">${k}</div></div>`;
- if(RO.includes(k))return `<div class="row">${n}<span class="ro" data-k="${k}" data-t="r" data-v="${esc(JSON.stringify(v))}">${esc(v)}</span></div>`;
- if(typeof v==='boolean')return `<div class="row">${n}<label class="sw"><input type="checkbox" data-k="${k}" data-t="b" ${v?'checked':''}><i></i></label></div>`;
- if(v==='on'||v==='off')return `<div class="row">${n}<label class="sw"><input type="checkbox" data-k="${k}" data-t="o" ${v==='on'?'checked':''}><i></i></label></div>`;
- if(v!==null&&typeof v==='object')return `<div class="row" style="display:block">${n}<textarea class="f" data-k="${k}" data-t="j">${esc(JSON.stringify(v))}</textarea></div>`;
- return `<div class="row">${n}<input class="f" data-k="${k}" data-t="${typeof v==='number'?'n':'s'}" value="${esc(v)}"></div>`;}
-function collect(box){const o={};box.querySelectorAll('[data-k]').forEach(e=>{const t=e.dataset.t,k=e.dataset.k;o[k]=t==='r'?JSON.parse(e.dataset.v):t==='b'?e.checked:t==='o'?(e.checked?'on':'off'):t==='n'?Number(e.value):t==='j'?JSON.parse(e.value):e.value;});return o;}
-async function loadInto(m,f,id,only){try{const v=await api(`/api/read?m=${m}&f=${f}`);const ent=only?only.filter(k=>v&&k in v).map(k=>[k,v[k]]):Object.entries(v||{});$(id).innerHTML=ent.map(([k,x])=>field(k,x)).join('')||'<p class="sub">Nessun valore</p>';$(id)._full=v;}catch(e){$(id).innerHTML='<p class="sub">Errore: '+esc(e.message)+'</p>';}}
-async function saveSec(m,f,id){const box=$(id);const data=Object.assign({},box._full||{},collect(box));try{await api('/api/write',{m,f,data});toast('Salvato ✔');await loadInto(m,f,id,box._only);if(m==='smart_network'||m==='nat')home();}catch(e){toast('Errore: '+e.message);}}
-function loadQosAdv(){$('qos-adv')._only=['high','middle','low','time','enable_app','enable_phy','qos_iptv_compatible'];loadInto('smart_network','qos','qos-adv',$('qos-adv')._only);}
-const ADV=[['NAT e NAT Boost','nat','setting','Il NAT Boost è l\'accelerazione hardware. Le voci in grigio sono solo informative.'],['DMZ','nat','dmz','Indirizzo IP del dispositivo a cui aprire tutte le porte.'],['Controllo di flusso porta WAN','network','wan_fc','Pause frame Ethernet sulla porta internet. Spegnerlo è da provare per la latenza.'],['Controllo di flusso porte LAN','network','lan_fc','Pause frame Ethernet sulle porte LAN (PS5, PC).'],['Risparmio energetico (Eco)','eco_mode','settings','Modalità energia e fascia oraria.'],['OFDMA (Wi-Fi 6)','wireless','ofdma','Spento può ridurre la latenza in Wi-Fi.']];
-function buildAdv(){const c=$('adv');ADV.forEach(([t,m,f,h],i)=>{const id='a'+i;const d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${t}</h3><div class="help">${h}</div><div id="${id}"><p class="sub">Tocca "Carica" per leggere i valori.</p></div><div class="grid2"><button class="btn g" data-a="l">Carica</button><button class="btn" data-a="s">Salva</button></div>`;c.appendChild(d);d.querySelector('[data-a=l]').onclick=()=>loadInto(m,f,id);const sv=d.querySelector('[data-a=s]');if(m==='nat'&&f==='setting'){sv.style.display='none';d.querySelector('.help').textContent='Solo lettura. Il NAT Boost si accende e spegne dall\'interruttore nella Home.';}else sv.onclick=()=>{if(!$(id)._full)return toast('Prima carica i valori');saveSec(m,f,id);};});}
-async function loadDev(){try{const list=await api('/api/devices');const box=$('dev');box.innerHTML='';(list||[]).forEach(it=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<div class="l"><div class="t">${esc(it.deviceName||it.mac)}</div><div class="d">${esc(it.ip||'')} · ${esc(it.deviceTag||'')}</div></div><label class="sw"><input type="checkbox" ${it.enablePriority?'checked':''}><i></i></label>`;r.querySelector('input').onchange=async e=>{const on=e.target.checked;try{await api('/api/prio',{item:it,enable:on,period:$('prio-t').value});it.enablePriority=on;toast((it.deviceName||'Dispositivo')+(on?': priorità alta ✔':': priorità normale'));}catch(x){e.target.checked=!on;toast('Errore: '+x.message);}};box.appendChild(r);});if(!box.innerHTML)box.innerHTML='<p class="sub">Nessun dispositivo</p>';}catch(e){toast('Errore: '+e.message);}}
-const isOn=v=>v===true||v==='on';
-const mbps=k=>(+k>0?Math.round(+k/1024*10)/10:0);
+// ---- HOME ----
+let HQ={},HD={};
+async function loadHome(){try{
+ const [inet,ip4,q,n,z,u,w2,w5,dv]=await Promise.all([rd('status','internet'),rd('network','status_ipv4').catch(()=>({})),rd('smart_network','qos'),rd('nat','setting'),rd('nat','dmz'),rd('upnp','enable'),rd('wireless','wireless_2g'),rd('wireless','wireless_5g'),devices().catch(()=>[])]);
+ HQ=q;HD=z;const ok=inet&&inet.internet_status==='connected';
+ $('h-inet').textContent=ok?'Connesso':'Non connesso';$('n-inet').className='node '+(ok?'okk':'bad');$('l-inet').className='link'+(ok?'':' off');
+ $('h-ip').textContent=ip4.wan_ipv4_ipaddr||'';
+ $('h-ncl').textContent=dv.filter(online).length;
+ $('h-w2').textContent=OO(w2.enable)?w2.ssid:'Spento';$('h-s2').checked=OO(w2.enable);
+ $('h-w5').textContent=OO(w5.enable)?w5.ssid:'Spento';$('h-s5').checked=OO(w5.enable);
+ $('h-sq').checked=OO(q.enable);$('h-qos').textContent=OO(q.enable)?`Acceso: ${q.down_band} giù / ${q.up_band} su Mbps`:'Spento: linea piena';
+ const b=OO(n.boost_enable),p=b&&OO(q.enable);$('h-bp').textContent=b?(p?'In pausa':'Attivo'):'Spento';$('h-bp').className='pill '+(b?(p?'wa':'on'):'of');
+ $('h-boost').textContent=b?(p?'In pausa finché il QoS è acceso':'Accelerazione hardware attiva'):'Spento: serve il ripristino di fabbrica';
+ $('h-sd').checked=OO(z.enable);$('h-dmz').textContent=OO(z.enable)?'Verso '+z.ipaddr:'Spento';
+ $('h-su').checked=OO(u.enable);
+}catch(e){err(e);}}
+async function wTog(b,el){const on=el.checked;if(!confirm((on?'Accendere':'Spegnere')+' il Wi-Fi '+(b==='2g'?'2,4':'5')+' GHz?'+(on?'':' I dispositivi collegati a questa rete si scollegano.'))){el.checked=!on;return;}
+ try{const v=await rd('wireless','wireless_'+b);v.enable=on?'on':'off';await wr('wireless','wireless_'+b,v);toast('Fatto ✔');}catch(e){el.checked=!on;err(e);}refresh();}
+async function qosTog(el){const on=el.checked;try{const d=await rd('smart_network','qos');d.enable=on?'on':'off';await wr('smart_network','qos',d);toast(on?'QoS acceso: il NAT Boost va in pausa':'QoS spento: il NAT Boost riparte');}catch(e){el.checked=!on;err(e);}refresh();}
+async function dmzTog(el){const on=el.checked;try{const d=await rd('nat','dmz');if(on&&!d.ipaddr){el.checked=false;show('tools');tool('dmz');return;}d.enable=on?'on':'off';await wr('nat','dmz',d);toast(on?'DMZ acceso verso '+d.ipaddr:'DMZ spento');}catch(e){el.checked=!on;err(e);}refresh();}
+async function upnpTog(el){const on=el.checked;try{await wr('upnp','enable',{enable:on?'on':'off'});toast(on?'UPnP acceso':'UPnP spento');}catch(e){el.checked=!on;err(e);}refresh();}
+function refresh(){if(CUR==='home')loadHome();else if(CUR==='cli')loadCli();else if(TOOL)tool(TOOL);}
 
-// --- Port forwarding
-let PF=[];
-async function pfLoad(){try{PF=await api('/api/pf')||[];const box=$('pf');box.innerHTML='';PF.forEach((it,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<div class="l"><div class="t">${esc(it.name||'Regola')}</div><div class="d">${esc(it.protocol==='ALL'?'TCP+UDP':it.protocol)} ${esc(it.external_port)} → ${esc(it.ipaddr)}:${esc(it.internal_port)}</div></div><button class="btn g" style="padding:8px 10px;margin:0 6px 0 0">✕</button><label class="sw"><input type="checkbox" ${it.enable==='on'?'checked':''}><i></i></label>`;
- r.querySelector('input').onchange=async e=>{const on=e.target.checked;try{await api('/api/pf/set',{item:it,on});it.enable=on?'on':'off';toast(on?'Regola accesa':'Regola spenta');}catch(x){e.target.checked=!on;toast('Errore: '+x.message);}};
- r.querySelector('button').onclick=async()=>{if(!confirm('Eliminare la regola "'+(it.name||'')+'"?'))return;try{await api('/api/pf/del',{item:it,idx:i});toast('Eliminata');pfLoad();}catch(x){toast('Errore: '+x.message);}};box.appendChild(r);});
- if(!PF.length)box.innerHTML='<p class="sub">Nessuna regola</p>';}catch(e){$('pf').innerHTML='<p class="sub">Errore: '+esc(e.message)+'</p>';}}
-async function pfAdd(){const e=$('pf-e').value.trim(),i=$('pf-i').value.trim()||e.split('-').pop(),ip=$('pf-ip').value.trim(),n=$('pf-n').value.trim()||('Regola_'+e);
- if(!/^\d+(-\d+)?$/.test(e)||!/^\d+(-\d+)?$/.test(i))return toast('Porte non valide');if(!/^\d+\.\d+\.\d+\.\d+$/.test(ip))return toast('IP non valido');
- try{await api('/api/pf/add',{rule:{name:n,ipaddr:ip,external_port:e,internal_port:i,protocol:$('pf-p').value,enable:'on'}});toast('Regola aggiunta ✔');$('pf-e').value=$('pf-i').value=$('pf-n').value='';pfLoad();}catch(x){toast('Errore: '+x.message);}}
-// --- Wi-Fi
-const WF={enable:'Banda accesa',ssid:'Nome rete (SSID)',psk_key:'Password',hidden:'Rete nascosta',channel:'Canale (auto = automatico)',txpower:'Potenza (low/middle/high)',htmode:'Larghezza canale',current_channel:'Canale in uso'};
-const WK=['enable','ssid','psk_key','hidden','channel','txpower','htmode','current_channel'];
-function wField(k,v){const n=`<div class="l"><div class="t">${WF[k]}</div></div>`;
- if(k==='current_channel')return `<div class="row">${n}<span class="ro">${esc(v)}</span></div>`;
- if(v==='on'||v==='off')return `<div class="row">${n}<label class="sw"><input type="checkbox" data-w="${k}" ${v==='on'?'checked':''}><i></i></label></div>`;
- if(k==='txpower')return `<div class="row">${n}<select class="f" data-w="${k}">${['low','middle','high'].map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></div>`;
- return `<div class="row">${n}<input class="f" style="width:160px" data-w="${k}" ${k==='psk_key'?'type="password" placeholder="(invariata)"':''} value="${k==='psk_key'?'':esc(v)}"></div>`;}
-async function wLoad(){try{const sc=await api('/api/read?m=wireless&f=smart_connect');$('w-sc').checked=OO(sc&&sc.smart_enable);
- for(const b of ['2g','5g']){const v=await api(`/api/read?m=wireless&f=wireless_${b}`);const box=$('w-'+b);box._full=v;box.innerHTML=WK.filter(k=>v&&k in v).map(k=>wField(k,v[k])).join('');}}catch(e){toast('Errore: '+e.message);}}
-async function wSave(b){const box=$('w-'+b);if(!box._full)return toast('Prima carica i valori');const d=Object.assign({},box._full);
- box.querySelectorAll('[data-w]').forEach(e=>{const k=e.dataset.w;if(e.type==='checkbox')d[k]=e.checked?'on':'off';else if(k==='psk_key'){if(e.value)d[k]=e.value;}else d[k]=e.value;});
- if(d.psk_key&&d.psk_key.length<8)return toast('La password deve avere almeno 8 caratteri');if(!d.ssid)return toast('Il nome rete non può essere vuoto');
+// ---- CLIENT ----
+async function loadCli(){try{const d=await devices();const on=d.filter(online),off=d.filter(x=>!online(x));
+ $('c-title').textContent=`Client online (${on.length})`;
+ const row=x=>`<div class="cl" data-k="${esc(x.key)}"><div class="av">${ico(x.deviceType)}</div><div class="l"><div class="t">${esc(x.deviceName||x.mac)}${x.enablePriority?'<span class="star">★</span>':''}</div><div class="d">${esc(conn(x.deviceTag))}${online(x)?' · '+esc(x.ip):''}</div></div><div class="sp">${online(x)?'↓ '+kbps(x.downloadSpeed)+'<br>↑ '+kbps(x.uploadSpeed):''}</div></div>`;
+ $('c-list').innerHTML=(on.map(row).join('')||'<p class="sub">Nessun dispositivo online</p>')+(off.length?`<h3 style="margin:16px 0 4px">Non connessi (${off.length})</h3>`+off.map(row).join(''):'');
+ $('c-list').querySelectorAll('.cl').forEach(e=>e.onclick=()=>devSheet(DEV.find(x=>x.key===e.dataset.k)));}catch(e){err(e);}}
+function devSheet(x){if(!x)return;$('sheet-in').innerHTML=`<h3 style="margin:0 0 4px">${esc(x.deviceName||x.mac)}</h3><p class="sub">${esc(conn(x.deviceTag))}${online(x)?' · '+esc(x.ip):''}<br>MAC ${esc(x.mac)}</p>
+ <div class="row"><div class="l"><div class="t">Priorità alta</div><div class="d">Attiva quando il QoS è acceso</div></div><label class="sw"><input type="checkbox" id="sp" ${x.enablePriority?'checked':''}><i></i></label></div>
+ <div class="row"><div class="l"><div class="t">Durata</div></div><select id="sper" class="f" style="width:auto"><option value="-1">Sempre</option><option value="1">1 ora</option><option value="2">2 ore</option><option value="4">4 ore</option></select></div>
+ <button class="btn g w" onclick="closeSheet()">Chiudi</button>`;
+ $('sper').value=String(x.timePeriod??'-1');if(!['-1','1','2','4'].includes($('sper').value))$('sper').value='-1';
+ const ap=async()=>{try{await setPrio(x,$('sp').checked,$('sper').value);toast($('sp').checked?'Priorità attivata ✔':'Priorità tolta');}catch(e){err(e);}loadCli();};
+ $('sp').onchange=ap;$('sper').onchange=()=>{if($('sp').checked)ap();};$('sheet').classList.add('on');}
+function closeSheet(){$('sheet').classList.remove('on');}
+function setPrio(it,on,per){const nw=Object.assign({},it,{enablePriority:!!on,time_mode:'period',timePeriod:String(per||'-1')});return R(U('smart_network','device_priority'),{operation:'update',key:it.key,new:JSON.stringify(nw),old:JSON.stringify(it)});}
+
+// ---- WI-FI ----
+async function wLoad(){try{const sc=await rd('wireless','smart_connect');$('w-sc').checked=OO(sc&&sc.smart_enable);
+ for(const b of ['2g','5g']){const v=await rd('wireless','wireless_'+b);const box=$('w-'+b);box._full=v;
+  box.innerHTML=`<div class="row"><div class="l"><div class="t">Rete accesa</div></div><label class="sw"><input type="checkbox" data-w="enable" ${OO(v.enable)?'checked':''}><i></i></label></div>
+  <label class="fl">Nome rete</label><input class="f" data-w="ssid" value="${esc(v.ssid)}">
+  <label class="fl">Password</label><div style="display:flex;gap:8px"><input class="f" data-w="psk_key" type="password" value="${esc(v.psk_key)}"><button class="btn g" style="margin:0" onclick="const i=this.previousElementSibling;i.type=i.type==='password'?'text':'password'">👁</button></div>
+  <div class="row" style="margin-top:6px"><div class="l"><div class="t">Rete nascosta</div></div><label class="sw"><input type="checkbox" data-w="hidden" ${OO(v.hidden)?'checked':''}><i></i></label></div>
+  <p class="sub" style="margin:4px 0 0">Canale in uso: ${esc(v.current_channel||'-')}</p>`;}}catch(e){err(e);}}
+async function wSave(b){const box=$('w-'+b);if(!box._full)return;const d=Object.assign({},box._full);
+ box.querySelectorAll('[data-w]').forEach(e=>{d[e.dataset.w]=e.type==='checkbox'?(e.checked?'on':'off'):e.value;});
+ if(!d.ssid)return toast('Il nome rete non può essere vuoto');if(String(d.psk_key).length<8)return toast('La password deve avere almeno 8 caratteri');
  if(!confirm('Salvare? Il Wi-Fi '+(b==='2g'?'2,4':'5')+' GHz si riavvia per qualche secondo.'))return;
- try{await api('/api/write',{m:'wireless',f:'wireless_'+b,data:d});toast('Wi-Fi salvato ✔');wLoad();}catch(e){toast('Errore: '+e.message);}}
+ try{await wr('wireless','wireless_'+b,d);toast('Wi-Fi salvato ✔');wLoad();}catch(e){err(e);}}
 async function wSc(el){const on=el.checked;if(!confirm((on?'Attivare':'Disattivare')+' Smart Connect? Il Wi-Fi si riavvia per qualche secondo.')){el.checked=!on;return;}
- try{await api('/api/write',{m:'wireless',f:'smart_connect',data:{smart_enable:on?'on':'off'}});toast('Fatto ✔');wLoad();}catch(e){el.checked=!on;toast('Errore: '+e.message);}}
-async function reboot(){if(!confirm('Riavviare il router? Internet e Wi-Fi spariscono per circa 3 minuti.'))return;try{await api('/api/reboot',{});toast('Riavvio in corso...');}catch(e){toast('Riavvio inviato');}}
-async function raw(){try{$('ro').textContent=JSON.stringify(await api('/api/raw',{path:$('rp').value,params:JSON.parse($('rj').value||'{}')}),null,1);}catch(e){$('ro').textContent='Errore: '+e.message;}}
-async function factoryReset(){if(!confirm('Ripristino di fabbrica: il router cancella TUTTE le impostazioni e si riavvia (3-4 minuti). Il Wi-Fi tornerà con nome e password dell\'etichetta. Continuare?'))return;if(!confirm('Sei sicuro? Non si può annullare.'))return;
- try{await api('/api/factory',{});}catch(e){}stat(false,'Ripristino in corso');toast('Ripristino avviato. Tra 3-4 minuti collegati al Wi-Fi dell\'etichetta e riapri l\'app.');}
-// --- La mia configurazione
-const CFG_DEF={mac:'60-D8-A4-24-E9-29',vlan:{vid:'835',prio:'0'},res:[{hostname:'PS5',ip:'192.168.0.182',mac:'5C-84-3C-43-27-D0'}],dmz:'192.168.0.182',upnp:true,
- vs:[['UDP','3478-3480','3478-3480'],['TCP','3478-3480','3478-3480'],['TCP','8080','8080'],['UDP','3658','3658'],['UDP','30000-30099','30000-30099'],['UDP','9305-9308','9308'],['TCP','1935','1935'],['UDP','27000-27050','27000-27050'],['UDP','8800-8899','8800-8899'],['UDP','5730-5739','5730-5739'],['UDP','3074','3074']].map((r,i)=>({name:'PS5_'+(i+1),protocol:r[0],external_port:r[1],internal_port:r[2],ipaddr:'192.168.0.182',enable:'off'}))};
-function cfg(){const c=LS.get('mycfg',null)||CFG_DEF;if(c.vlan===undefined)c.vlan=CFG_DEF.vlan;return c;}
-function cfgSum(){const c=cfg();$('cfg-sum').innerHTML=`MAC: <b>${esc(c.mac||'predefinito')}</b> · VLAN Internet: <b>${c.vlan?esc(c.vlan.vid)+' (priorità '+esc(c.vlan.prio)+', 802.1Q)':'nessuna'}</b><br>IP fissi: ${c.res.map(r=>esc(r.hostname+' '+r.ip)).join(', ')||'nessuno'}<br>DMZ: ${esc(c.dmz||'spento')} · UPnP: ${c.upnp?'acceso':'spento'}<br>Port forwarding: ${c.vs.length} regole (${c.vs.filter(r=>r.enable==='on').length} accese)`;}
-async function cfgApply(){const c=cfg();if(!confirm('Applico la configurazione salvata? Cambiando il MAC internet può cadere per qualche secondo.'))return;const L=$('cfg-log');L.textContent='';const log=t=>{L.textContent+=t+'\n';};busy(true);
- const boost=async()=>{const n=await R(U('nat','setting'),{operation:'read'});return n&&n.boost_enable==='on';};
- const step=async(nome,fn)=>{try{await fn();const b=await boost();log('✔ '+nome+' · NAT Boost '+(b?'acceso':'SPENTO'));return b;}catch(e){log('✖ '+nome+': '+e.message);return true;}};
- try{
-  if(c.mac){await step('MAC personalizzato '+c.mac,async()=>{const m=await R(U('network','mac_clone_advanced'),{operation:'read'});if(m.mac_clone_type==='custom'&&String(m.mac_custom).toUpperCase()===c.mac.toUpperCase())return;await R(U('network','mac_clone_advanced'),{operation:'write',mac_clone_type:'custom',mac_custom:c.mac});await new Promise(r=>setTimeout(r,5000));});}
-  await step('VLAN Internet '+(c.vlan?c.vlan.vid:'spenta'),async()=>{const v=await R(U('iptv','setting'),{operation:'read'});
-   const ok=c.vlan?(v.enable==='on'&&v.mode==='Custom'&&String(v.internet_vid)===String(c.vlan.vid)&&String(v.internet_vprio)===String(c.vlan.prio)&&v.internet_tag==='on'):v.enable!=='on';if(ok)return;
-   const d={};for(const [k,x] of Object.entries(v)){if(k==='support_mode_list'||k==='seltype')continue;d[k]=k==='port_settings'?JSON.stringify(x):x;}
-   if(c.vlan)Object.assign(d,{enable:'on',mode:'Custom',internet_vid:String(c.vlan.vid),internet_vprio:String(c.vlan.prio),internet_tag:'on',iptv_enable:'off',ipphone_enable:'off',mciptv_enable:'off'});else d.enable='off';
-   await R(U('iptv','setting'),Object.assign({operation:'write'},d));log('… attendo che internet si riconnetta');await new Promise(r=>setTimeout(r,20000));});
-  await step('IP fissi',async()=>{let cur=await R(U('dhcps','reservation'),{operation:'load'});if(!Array.isArray(cur))cur=[];for(const r of c.res){if(cur.some(x=>(x.mac||'').toUpperCase()===r.mac.toUpperCase()))continue;await R(U('dhcps','reservation'),{operation:'insert',new:JSON.stringify({hostname:r.hostname,ip:r.ip,mac:r.mac,enable:'on'}),index:0});}});
-  await step('DMZ',async()=>{if(c.dmz)await R(U('nat','dmz'),{operation:'write',enable:'on',ipaddr:c.dmz});else await R(U('nat','dmz'),{operation:'write',enable:'off'});});
-  await step('UPnP',async()=>{await R(U('upnp','enable'),{operation:'write',enable:c.upnp?'on':'off'});});
-  await step('Port forwarding',async()=>{let cur=await R(U('nat','vs'),{operation:'load'});if(!Array.isArray(cur))cur=[];const rev=[...c.vs].reverse();for(const r of rev){if(cur.some(x=>x.protocol===r.protocol&&String(x.external_port)===String(r.external_port)))continue;await R(U('nat','vs'),{operation:'insert',new:JSON.stringify(r),index:0});}});
-  log('Fatto.');stat(true,'Collegato');toast('Configurazione applicata ✔');}catch(e){log('Errore: '+e.message);}finally{busy(false);}home();}
-async function cfgCapture(){if(!confirm('Salvo nell\'app la configurazione attuale del router (MAC, IP fissi, DMZ, UPnP, port forwarding)?'))return;
- try{const m=await api('/api/raw',{path:'admin/network?form=mac_clone_advanced',params:{operation:'read'}});const iv=await api('/api/raw',{path:'admin/iptv?form=setting',params:{operation:'read'}});const res=await api('/api/raw',{path:'admin/dhcps?form=reservation',params:{operation:'load'}});const d=await api('/api/raw',{path:'admin/nat?form=dmz',params:{operation:'read'}});const u=await api('/api/raw',{path:'admin/upnp?form=enable',params:{operation:'read'}});const vs=await api('/api/raw',{path:'admin/nat?form=vs',params:{operation:'load'}});
-  const c={mac:m.mac_clone_type==='custom'?String(m.mac_custom).toUpperCase():'',vlan:(iv.enable==='on'&&iv.internet_tag==='on')?{vid:String(iv.internet_vid),prio:String(iv.internet_vprio)}:null,res:(Array.isArray(res)?res:[]).map(r=>({hostname:r.hostname||'',ip:r.ip,mac:r.mac})),dmz:d.enable==='on'?d.ipaddr:'',upnp:u.enable==='on',vs:(Array.isArray(vs)?vs:[]).map(r=>({name:r.name,protocol:r.protocol,external_port:String(r.external_port),internal_port:String(r.internal_port),ipaddr:r.ipaddr,enable:r.enable}))};
-  LS.set('mycfg',c);cfgSum();toast('Configurazione salvata ✔');}catch(e){toast('Errore: '+e.message);}}
-async function setup(again){const pw=again?$('pw2').value:$('pw').value;if(!pw)return toast('Inserisci la password');try{await api('/api/setup',{password:pw});toast('Collegato ✔');start();}catch(e){toast('Errore: '+e.message);}}
-async function start(){const s=await api('/api/state');if(!s.configured){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));$('t-setup').classList.add('on');document.querySelector('nav').style.display='none';stat(false,'Da configurare');return;}document.querySelector('nav').style.display='';show('home');await home();}
+ try{await wr('wireless','smart_connect',{smart_enable:on?'on':'off'});toast('Fatto ✔');wLoad();}catch(e){el.checked=!on;err(e);}}
+
+// ---- QoS ----
+async function qLoad(){try{const [q,d]=await Promise.all([rd('smart_network','qos'),devices()]);$('q-s').checked=OO(q.enable);
+ $('q-now').textContent=OO(q.enable)?`Acceso: ${q.down_band} giù / ${q.up_band} su Mbps`:'Spento';
+ if(document.activeElement!==$('q-down'))$('q-down').value=q.down_band||'';if(document.activeElement!==$('q-up'))$('q-up').value=q.up_band||'';
+ $('q-prio').innerHTML=d.map(x=>`<div class="row"><div class="l"><div class="t">${esc(x.deviceName||x.mac)}</div><div class="d">${esc(conn(x.deviceTag))}</div></div><label class="sw"><input type="checkbox" data-k="${esc(x.key)}" ${x.enablePriority?'checked':''}><i></i></label></div>`).join('')||'<p class="sub">Nessun dispositivo</p>';
+ $('q-prio').querySelectorAll('input').forEach(i=>i.onchange=async()=>{const it=DEV.find(x=>x.key===i.dataset.k);try{await setPrio(it,i.checked,$('q-per').value);toast(i.checked?'Priorità attivata ✔':'Priorità tolta');}catch(e){i.checked=!i.checked;err(e);}qLoad();});}catch(e){err(e);}}
+async function qosSave(){const dn=parseInt($('q-down').value),up=parseInt($('q-up').value);if(!(dn>=1&&dn<=2500&&up>=1&&up<=2500))return toast('Valori tra 1 e 2500 Mbps');
+ try{const d=await rd('smart_network','qos');Object.assign(d,{enable:'on',down_band:String(dn),up_band:String(up),down_unit:'mbps',up_unit:'mbps'});await wr('smart_network','qos',d);toast('QoS acceso ✔');qLoad();}catch(e){err(e);}}
+
+// ---- PORT FORWARDING ----
+let PF=[];
+async function pfLoad(){try{const [r]=await Promise.all([R(U('nat','vs'),{operation:'load'}),devices().catch(()=>[])]);PF=Array.isArray(r)?r:[];devOptions($('pf-ip'),'192.168.0.182');
+ $('pf').innerHTML=PF.map((it,i)=>`<div class="row"><div class="l"><div class="t">${esc(it.name||'Regola')}</div><div class="d">${esc(it.protocol==='ALL'?'TCP+UDP':it.protocol)} ${esc(it.external_port)} → ${esc(it.ipaddr)}:${esc(it.internal_port)}</div></div><button class="btn g" data-d="${i}" style="margin:0 6px 0 0;padding:8px 11px">✕</button><label class="sw"><input type="checkbox" data-i="${i}" ${it.enable==='on'?'checked':''}><i></i></label></div>`).join('')||'<p class="sub">Nessuna regola</p>';
+ $('pf').querySelectorAll('input').forEach(e=>e.onchange=async()=>{const it=PF[+e.dataset.i];try{await R(U('nat','vs'),{operation:'update',key:it.key,new:JSON.stringify(Object.assign({},it,{enable:e.checked?'on':'off'})),old:JSON.stringify(it)});toast(e.checked?'Regola accesa':'Regola spenta');}catch(x){e.checked=!e.checked;err(x);}pfLoad();});
+ $('pf').querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.d,it=PF[i];if(!confirm('Eliminare la regola "'+(it.name||'')+'"?'))return;try{await R(U('nat','vs'),{operation:'remove',key:it.key,index:i});toast('Eliminata');}catch(x){err(x);}pfLoad();});}catch(e){err(e);}}
+async function pfAdd(){const e=$('pf-e').value.trim(),i=$('pf-i').value.trim()||e,ip=pickIp($('pf-ip'));
+ if(!/^\d+(-\d+)?$/.test(e)||!/^\d+(-\d+)?$/.test(i))return toast('Porte non valide');if(!ip)return toast('Scegli un dispositivo');
+ try{await R(U('nat','vs'),{operation:'insert',new:JSON.stringify({name:$('pf-n').value.trim()||('Regola_'+e),ipaddr:ip,external_port:e,internal_port:i,protocol:$('pf-p').value,enable:'on'}),index:0});toast('Regola aggiunta ✔');$('pf-e').value=$('pf-i').value=$('pf-n').value='';pfLoad();}catch(x){err(x);}}
+
+// ---- DMZ ----
+async function zLoad(){try{const [z]=await Promise.all([rd('nat','dmz'),devices().catch(()=>[])]);HD=z;$('z-s').checked=OO(z.enable);$('z-now').textContent=OO(z.enable)?'Acceso verso '+z.ipaddr:'Spento';devOptions($('z-ip'),z.ipaddr||'192.168.0.182');}catch(e){err(e);}}
+async function dmzSave(){const ip=pickIp($('z-ip'));if(!ip)return toast('Scegli un dispositivo');try{await wr('nat','dmz',{enable:'on',ipaddr:ip});toast('DMZ acceso verso '+ip+' ✔');zLoad();}catch(e){err(e);}}
+
+// ---- UPnP ----
+async function uLoad(){try{const u=await rd('upnp','enable');$('u-s').checked=OO(u.enable);let l=[];try{const r=await R(U('upnp','service'),{operation:'load'});if(Array.isArray(r))l=r;}catch(e){}
+ $('u-list').innerHTML=l.length?l.map(x=>`<div class="row"><div class="l"><div class="t">${esc(x.name||'Porta')}</div><div class="d">${esc(x.protocol||'')} ${esc(x.external_port)} → ${esc(x.ipaddr)}:${esc(x.internal_port)}</div></div></div>`).join(''):'<p class="sub">Nessuna porta aperta in questo momento.</p>';}catch(e){err(e);}}
+
+// ---- altro ----
+async function reboot(){if(!confirm('Riavviare il router? Internet e Wi-Fi spariscono per circa 3 minuti.'))return;try{await R(U('system','reboot'),{operation:'reboot'});}catch(e){}toast('Riavvio in corso...');stat(false,'Riavvio');}
+async function setup(){const p=$('pw').value;if(!p)return toast('Scrivi la password');Android.setPassword(p);try{await rd('upnp','enable');start();}catch(e){Android.setPassword('');err(e);}}
+async function setPw(){const p=$('pw2').value;if(!p)return;Android.setPassword(p);$('pw2').value='';try{await rd('upnp','enable');toast('Password aggiornata ✔');}catch(e){err(e);}}
+
+// tiene viva la sessione: aggiorna la schermata ogni 30 secondi
+setInterval(()=>{if(document.hidden||!Android.hasPassword()||$('sheet').classList.contains('on'))return;if(CUR==='home')loadHome();else if(CUR==='cli')loadCli();else rd('upnp','enable').catch(()=>{});},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Android.hasPassword())refresh();});
+
+function start(){if(!Android.hasPassword()){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));$('t-setup').classList.add('on');document.querySelector('nav').style.display='none';stat(false,'Da collegare');return;}
+ document.querySelector('nav').style.display='';show('home');}
 start();
 </script></body></html>
